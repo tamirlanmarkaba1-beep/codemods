@@ -3,60 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>modscodes — Firebase</title>
+<title>modscodes — Supabase</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#121A18;--bg2:#1A2422;--card:#25332F;--line:#31423D;--teal:#1E8A7A;--teal2:#22A08C;--text:#E8F0ED;--muted:#8AA39B}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
+:root{--bg:#121A18;--card:#25332F;--line:#31423D;--teal:#1E8A7A;--teal2:#22A08C;--text:#E8F0ED;--muted:#8AA39B}
 body{background:var(--bg);color:var(--text);font-family:'Rubik',sans-serif;min-height:100vh}
 .pixel{font-family:'Press Start 2P',monospace}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 svg{display:block;flex-shrink:0}
 .app{max-width:1280px;margin:0 auto;display:flex;min-height:100vh}
-.sidebar{width:220px;flex-shrink:0;padding:20px 14px;border-right:1px solid var(--line);display:none;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.sidebar{width:230px;flex-shrink:0;padding:20px 14px;border-right:1px solid var(--line);display:none;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
 .sidebar .logo{display:flex;align-items:center;gap:10px;margin-bottom:18px}
 .logo-ic{width:38px;height:38px;background:var(--teal);border:2px solid #000;display:flex;align-items:center;justify-content:center}
 .logo-ic svg{width:22px;height:22px;fill:#fff}
 .logo b{font-size:12px}
 .logo span{font-size:10px;color:var(--muted)}
-.nav-btn{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;font-weight:600;font-size:14px;color:var(--muted)}
+.nav-btn{display:flex;align-items:center;gap:12px;padding:12px;font-weight:600;font-size:14px;color:var(--muted)}
 .nav-btn.active{background:var(--card);color:#fff}
 .nav-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.side-foot{margin-top:auto;background:var(--card);border-radius:12px;padding:12px;font-size:12px;color:var(--muted);line-height:1.5}
+.side-foot{margin-top:auto;background:var(--card);padding:12px;font-size:12px;color:var(--muted);line-height:1.5}
 .side-foot b{color:#fff}
 .main{flex:1;min-width:0;padding:20px 20px 100px}
 .topbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.topbar h1{font-size:16px}
-.topbar p{font-size:12px;color:var(--muted);margin-top:2px}
-.pc-add{margin-left:auto;background:var(--teal);color:#fff;padding:11px 18px;border-radius:10px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 #0F5A4E}
+.pc-add{margin-left:auto;background:var(--teal);color:#fff;padding:11px 18px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 #0F5A4E}
 .pc-add:active{transform:translateY(2px);box-shadow:0 2px 0 #0F5A4E}
 .pc-add svg{width:16px;height:16px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round}
-.search{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.screen{display:none}
+.screen.active{display:block}
+.search{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:14px 16px}
 .search svg{width:20px;height:20px;fill:#fff}
 .search input{flex:1;background:none;border:none;outline:none;color:#fff;font-family:'Press Start 2P';font-size:11px}
 .search input::placeholder{color:var(--muted)}
-.search kbd{background:#1A2422;border:1px solid var(--line);padding:5px 8px;border-radius:6px;font-size:11px;color:var(--muted);font-family:'Rubik'}
+.search kbd{background:#1A2422;border:1px solid var(--line);padding:5px 8px;font-size:11px;color:var(--muted);font-family:'Rubik'}
 .filter-row{display:flex;gap:10px;margin:14px 0}
-.filter-btn{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;font-family:'Press Start 2P';font-size:11px;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.filter-btn{flex:1;background:var(--card);border:1px solid var(--line);padding:13px 14px;display:flex;align-items:center;justify-content:space-between;font-family:'Press Start 2P';font-size:11px}
 .filter-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
-.add-btn{flex:1;background:var(--teal);border-radius:10px;padding:13px 14px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Press Start 2P';font-size:11px;color:#fff;box-shadow:0 3px 0 #0F5A4E}
+.add-btn{flex:1;background:var(--teal);padding:13px 14px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Press Start 2P';font-size:11px;color:#fff;box-shadow:0 3px 0 #0F5A4E}
 .add-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0F5A4E}
 .add-btn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round}
-.filter-panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
-.filter-panel.open{display:block}
-.f-group{margin-bottom:12px}
-.f-group label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:8px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{padding:8px 13px;border-radius:999px;background:#1A2422;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
+.chip{padding:8px 13px;background:#1A2422;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
 .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
-select{background:#1A2422;color:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 10px;outline:none;font-weight:600;width:100%}
+select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10px;outline:none;font-weight:600;width:100%}
 .list{display:flex;flex-direction:column;gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;overflow:hidden;cursor:pointer;transition:.15s;box-shadow:0 2px 0 rgba(0,0,0,.25)}
-.card:hover{border-color:var(--teal);transform:translateY(-1px)}
+.card{background:var(--card);border:1px solid var(--line);display:flex;overflow:hidden;cursor:pointer}
+.card:hover{border-color:var(--teal)}
 .card-img{width:118px;flex-shrink:0;min-height:118px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#333}
-.card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.card-img img{width:100%;height:100%;object-fit:cover}
 .card-img .ph{color:#fff;font-family:'Press Start 2P';font-size:9px;line-height:1.6;text-align:center;padding:8px}
-.card-img .badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);font-size:10px;font-weight:700;padding:4px 7px;border-radius:999px}
+.card-img .badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);font-size:10px;font-weight:700;padding:4px 7px}
 .card-body{flex:1;padding:14px;min-width:0}
 .card-body h3{font-size:15px;line-height:1.3}
 .card-body p{font-size:13px;color:var(--muted);line-height:1.5;margin:5px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -65,45 +62,43 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);border-radius:
 .ver{color:#4ADE80;font-weight:700;display:flex;align-items:center;gap:4px}
 .ver svg{width:13px;height:13px;stroke:#4ADE80;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .card-actions{display:flex;gap:8px;margin-top:11px}
-.btn-dl{background:var(--teal);color:#fff;padding:8px 14px;border-radius:9px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.btn-dl{background:var(--teal);color:#fff;padding:8px 14px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
 .btn-dl svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn-ghost{background:#1A2422;border:1px solid var(--line);padding:8px 13px;border-radius:9px;font-weight:600;font-size:13px;color:#fff}
-.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:36px 20px;text-align:center;color:var(--muted);line-height:1.6}
+.btn-ghost{background:#1A2422;border:1px solid var(--line);padding:8px 13px;font-weight:600;font-size:13px;color:#fff}
+.empty{background:var(--card);border:1px dashed var(--line);padding:36px 20px;text-align:center;color:var(--muted);line-height:1.6}
 .empty svg{width:44px;height:44px;stroke:var(--muted);fill:none;stroke-width:1.5;margin:0 auto 10px}
 .empty b{color:#fff;font-size:15px}
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#1A2422;border-top:1px solid var(--line);display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-.bottom-in{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:8px}
-.bn-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:10px;color:var(--muted);font-size:11px;font-weight:600}
+.bottom-in{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:8px}
+.bn-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;color:var(--muted);font-size:11px;font-weight:600}
 .bn-btn.active{background:var(--teal);color:#fff}
 .bn-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bn-plus{width:44px;height:44px;border-radius:12px;background:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 0 #0F5A4E}
+.bn-plus{width:44px;height:44px;background:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 0 #0F5A4E}
 .bn-plus svg{width:22px;height:22px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:100;display:none;align-items:flex-end;justify-content:center}
-.overlay.open{display:flex}
-.sheet{background:#1E2A27;border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:18px 18px 26px}
-.sheet h3{font-size:16px}
-.sheet p{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0}
-.drop{border:2px dashed #4A5F59;background:#121A18;border-radius:14px;padding:18px;text-align:center;cursor:pointer;margin:12px 0}
+.screen-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.back-btn{width:36px;height:36px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.back-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drop{border:2px dashed #4A5F59;background:#121A18;padding:18px;text-align:center;cursor:pointer;margin:12px 0}
 .drop.over{border-color:var(--teal);background:#17332E}
 .drop svg{width:30px;height:30px;stroke:var(--muted);fill:none;stroke-width:1.8;margin:0 auto 8px}
-.inp{width:100%;background:#121A18;border:1px solid var(--line);color:#fff;border-radius:10px;padding:12px;outline:none;font-family:'Rubik';margin-top:8px}
+.inp{width:100%;background:#121A18;border:1px solid var(--line);color:#fff;padding:12px;outline:none;font-family:'Rubik';margin-top:8px}
 .inp:focus{border-color:var(--teal)}
-.moder{background:#2A2A1A;border:1px solid #5A4A00;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;margin-top:10px;color:#E8DFA0}
+.moder{background:#2A2A1A;border:1px solid #5A4A00;padding:12px;font-size:12px;line-height:1.6;margin-top:10px;color:#E8DFA0}
 .row{display:flex;gap:8px;margin-top:14px}
 .row>*{flex:1}
-.btn-dark{background:#121A18;border:1px solid var(--line);padding:12px;border-radius:10px;font-weight:700;color:#fff}
-.btn-teal{background:var(--teal);padding:12px;border-radius:10px;font-weight:700;color:#fff}
-.queue{display:none;background:#17332E;border:1px solid var(--teal);border-radius:12px;padding:12px;margin-top:14px;font-size:12px;line-height:1.6}
+.btn-dark{background:#121A18;border:1px solid var(--line);padding:12px;font-weight:700;color:#fff}
+.btn-teal{background:var(--teal);padding:12px;font-weight:700;color:#fff}
+.queue{display:none;background:#17332E;border:1px solid var(--teal);padding:12px;margin-top:14px;font-size:12px;line-height:1.6}
 .queue.show{display:block}
-.bar{height:8px;background:#121A18;border-radius:999px;margin-top:8px;overflow:hidden}
+.bar{height:8px;background:#121A18;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;width:0%;background:var(--teal2);transition:.4s}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#0F1513;border:1px solid var(--line);padding:12px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#0F1513;border:1px solid var(--line);padding:12px 16px;font-size:13px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.admin-item{background:#121A18;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
-.status-dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 6px #4ADE80;display:inline-block}
+.admin-item{background:#121A18;border:1px solid var(--line);padding:12px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.status-dot{width:8px;height:8px;background:#4ADE80;box-shadow:0 0 6px #4ADE80;display:inline-block}
 @media(min-width:900px){.sidebar{display:flex}.main{padding:24px 28px 40px}.bottom-nav{display:none}.main{padding-bottom:40px}.list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card-img{width:132px}.search{padding:16px 18px}.filter-row{max-width:720px}}
 @media(min-width:1200px){.list{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:899px){.pc-add{display:none}.topbar h1{font-size:14px}.main{padding:14px 14px 110px}.card-img{width:96px;min-height:96px}}
+@media(max-width:899px){.pc-add{display:none}.main{padding:14px 14px 110px}.card-img{width:96px;min-height:96px}}
 </style>
 </head>
 <body>
@@ -111,263 +106,270 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);border-radius:
 <div class="app">
 <aside class="sidebar">
 <div class="logo"><div class="logo-ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 8l10 6 10-6-10-6zM2 13l10 6 10-6"/></svg></div><div><b>modscodes</b><br><span>Java • Bedrock • Rust</span></div></div>
-<button class="nav-btn active" onclick="setSource('ours',this)"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v12a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21V12h6v9"/></svg>Каталог</button>
-<button class="nav-btn" onclick="setSource('modrinth',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Modrinth API</button>
-<button class="nav-btn" onclick="setSource('horizon',this)"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 017 7c0 5-7 11-7 11S5 14 5 9a7 7 0 017-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Horizon</button>
-<button class="nav-btn" onclick="openAdmin()"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z"/><path d="M9 12l2 2 4-4"/></svg>Модерация <span id="pendingCount" style="margin-left:auto;background:#1E8A7A;padding:3px 7px;border-radius:999px;font-size:11px;color:#fff">0</span></button>
-<div class="side-foot"><span class="status-dot"></span> <b>Firebase подключён</b><br><span id="fbStatus">Подключаю...</span><br><br>Rust 26.3 — только .hmod<br>Java — .jar / .mrpack<br>Bedrock — .mcaddon</div>
+<button class="nav-btn active" onclick="goScreen('home',this)"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v12a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21V12h6v9"/></svg>Каталог</button>
+<button class="nav-btn" onclick="goScreen('filters',this)"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Фильтры</button>
+<button class="nav-btn" onclick="goScreen('add',this)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить мод</button>
+<button class="nav-btn" onclick="goScreen('admin',this)"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z"/><path d="M9 12l2 2 4-4"/></svg>Модерация <span id="pendingCountPC" style="margin-left:auto;background:#1E8A7A;padding:3px 7px;font-size:11px;color:#fff">0</span></button>
+<div class="side-foot"><span class="status-dot"></span> <b>Supabase</b><br><span id="sbStatus">Подключаю...</span><br><br>Rust 26.3 — только .hmod<br>Java — .jar / .mrpack<br>Bedrock — .mcaddon</div>
 </aside>
 
 <main class="main">
-<div class="topbar"><div><h1 class="pixel" style="font-size:14px">MODSCODES</h1><p>Каталог модов для Minecraft • Firebase</p></div>
-<button class="pc-add" onclick="openUpload()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить мод</button></div>
-
+<!-- ГЛАВНАЯ -->
+<div class="screen active" id="screen-home">
+<div class="topbar"><div><h1 class="pixel" style="font-size:14px">MODSCODES</h1><p>Каталог модов для Minecraft • Supabase</p></div>
+<button class="pc-add" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить мод</button></div>
 <label class="search">
 <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
 <input id="q" placeholder="ПОИСК..." oninput="onSearch()">
 <kbd>Ctrl + K</kbd>
 </label>
-
 <div class="filter-row">
-<button class="filter-btn" onclick="toggleFilters()">ФИЛЬТРЫ <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
-<button class="add-btn" onclick="openUpload()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ДОБАВИТЬ</button>
+<button class="filter-btn" onclick="goScreen('filters')">ФИЛЬТРЫ <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
+<button class="add-btn" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ДОБАВИТЬ</button>
+</div>
+<div id="hint" style="font-size:12px;color:#8AA39B;margin:6px 2px 12px">Загружаю из Supabase...</div>
+<div class="list" id="grid"></div>
+<div id="queue" class="queue"><b>На проверке: <span id="qname">—</span></b><div id="qstatus">Загрузка...</div><div class="bar"><i id="qbar"></i></div></div>
 </div>
 
-<div class="filter-panel" id="filterPanel">
-<div class="f-group"><label>Источник</label><div class="chips" id="segSource">
+<!-- ФИЛЬТРЫ - ОТДЕЛЬНЫЙ ЭКРАН -->
+<div class="screen" id="screen-filters">
+<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ФИЛЬТРЫ</h2><p style="font-size:12px;color:#8AA39B">Выбери и нажми Применить</p></div></div>
+<div style="background:var(--card);border:1px solid var(--line);padding:16px">
+<div style="margin-bottom:16px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ИСТОЧНИК</label><div class="chips" id="segSource" style="margin-top:8px">
 <button class="chip on" onclick="setSource('ours',this)">Наш каталог</button>
 <button class="chip" onclick="setSource('modrinth',this)">Modrinth API</button>
 <button class="chip" onclick="setSource('horizon',this)">Horizon</button>
 </div></div>
-<div class="f-group"><label>Игра</label><div class="chips" id="gameChips">
+<div style="margin-bottom:16px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ИГРА</label><div class="chips" id="gameChips" style="margin-top:8px">
 <button class="chip on" onclick="setGame('all',this)">Все</button>
 <button class="chip" onclick="setGame('java',this)">Java</button>
 <button class="chip" onclick="setGame('bedrock',this)">Bedrock</button>
 <button class="chip" onclick="setGame('rust',this)">Rust 26.3</button>
 </div></div>
-<div class="f-group"><label>Тип</label><div class="chips" id="typeChips">
+<div style="margin-bottom:16px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ТИП</label><div class="chips" id="typeChips" style="margin-top:8px">
 <button class="chip on" onclick="setType('all',this)">Все типы</button>
 <button class="chip" onclick="setType('mod',this)">Моды</button>
 <button class="chip" onclick="setType('shader',this)">Шейдеры</button>
 <button class="chip" onclick="setType('resourcepack',this)">Ресурспаки</button>
 <button class="chip" onclick="setType('modpack',this)">Модпаки</button>
 </div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
 <div><label style="font-size:11px;color:#8AA39B;font-weight:700">Загрузчик</label><select id="loader" onchange="render()"><option value="all">Любой</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option><option value="horizon">Horizon</option></select></div>
 <div><label style="font-size:11px;color:#8AA39B;font-weight:700">Сортировка</label><select id="sort" onchange="render()"><option value="dl">По скачиваниям</option><option value="new">Новые</option><option value="name">По имени</option></select></div>
-<div><label style="font-size:11px;color:#8AA39B;font-weight:700">Версия</label><select id="ver" onchange="render()"><option value="all">Все</option><option value="26.3">26.3</option><option value="1.21">1.21</option><option value="bedrock">Bedrock</option></select></div>
 </div>
-<div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><span id="count" style="font-size:12px;color:#8AA39B">—</span><button style="font-size:12px;color:#fff;text-decoration:underline" onclick="resetFilters()">Сбросить фильтры</button></div>
+<div style="margin-top:12px"><label style="font-size:11px;color:#8AA39B;font-weight:700">Версия</label><select id="ver" onchange="render()"><option value="all">Все</option><option value="26.3">26.3</option><option value="1.21">1.21</option><option value="bedrock">Bedrock</option></select></div>
+<div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center"><span id="count" style="font-size:12px;color:#8AA39B">—</span><button style="font-size:12px;color:#fff;text-decoration:underline" onclick="resetFilters()">Сбросить</button></div>
 </div>
-
-<div id="hint" style="font-size:12px;color:#8AA39B;margin:6px 2px 12px">Загружаю из Firebase...</div>
-<div class="list" id="grid"></div>
-<div id="queue" class="queue"><b>На проверке: <span id="qname">—</span></b><div id="qstatus">Загрузка в Firebase...</div><div class="bar"><i id="qbar"></i></div></div>
-</main>
+<div class="row"><button class="btn-dark" onclick="goScreen('home')">Отмена</button><button class="btn-teal" onclick="applyFilters()">ПРИМЕНИТЬ →</button></div>
 </div>
 
-<nav class="bottom-nav"><div class="bottom-in">
-<button class="bn-btn active" onclick="setSource('ours',this)"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v12a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21V12h6v9"/></svg>Главная</button>
-<button class="bn-plus" onclick="openUpload()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-<button class="bn-btn" onclick="toggleFilters()"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Фильтры</button>
-</div></nav>
-
-<div class="overlay" id="ovUpload" onclick="if(event.target===this)closeUpload()"><div class="sheet">
-<h3 class="pixel" style="font-size:13px">ЗАГРУЗИТЬ МОД</h3><p>Файл уйдёт в Firebase Storage, а мета — в Realtime Database на проверку.</p>
-<div class="drop" id="drop" onclick="document.getElementById('file').click()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b>Перетащи файл сюда</b><p>.jar / .mrpack / .mcaddon / .mcpack / .hmod / .hshader / .zip<br>Rust: только .hmod для 26.3</p></div>
+<!-- ДОБАВИТЬ - ОТДЕЛЬНЫЙ ЭКРАН -->
+<div class="screen" id="screen-add">
+<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ЗАГРУЗИТЬ МОД</h2><p style="font-size:12px;color:#8AA39B">Файл уйдёт в Supabase Storage на проверку</p></div></div>
+<div style="background:var(--card);border:1px solid var(--line);padding:16px">
+<div class="drop" id="drop" onclick="document.getElementById('file').click()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b>Перетащи файл сюда</b><p style="font-size:12px;color:#8AA39B;margin-top:6px">.jar / .mrpack / .mcaddon / .mcpack / .hmod / .hshader / .zip<br>Rust: только .hmod для 26.3</p><p id="pickedFile" style="font-size:12px;color:#22A08C;margin-top:8px"></p></div>
 <input type="file" id="file" hidden onchange="onFile(this.files[0])">
 <input class="inp" id="mname" placeholder="Название мода">
 <input class="inp" id="mdesc" placeholder="Описание">
 <select class="inp" id="mgame"><option value="rust">Rust / Horizon — 26.3 (.hmod)</option><option value="java">Java (.jar)</option><option value="bedrock">Bedrock (.mcaddon)</option></select>
-<div class="moder"><b>Проверка:</b><br>1. Загрузка в Firebase Storage → SHA-256<br>2. Запись в /pending в Realtime Database<br>3. Модератор в админке: Принять → /mods, Отклонить → удалить</div>
-<div class="row"><button class="btn-dark" onclick="closeUpload()">Отмена</button><button class="btn-teal" id="uploadBtn" onclick="submitMod()">Отправить на проверку</button></div>
-</div></div>
+<div class="moder"><b>Проверка:</b><br>1. Файл → Supabase Storage bucket `mods` (бесплатно, без Блейз)<br>2. Запись → таблица `mods` со статусом `pending`<br>3. Модератор: Принять → статус `approved` → в каталоге</div>
+<div class="row"><button class="btn-dark" onclick="goScreen('home')">Отмена</button><button class="btn-teal" id="uploadBtn" onclick="submitMod()">Отправить на проверку</button></div>
+</div>
+</div>
 
-<div class="overlay" id="ovMod" onclick="if(event.target===this)closeMod()"><div class="sheet" id="modSheet"></div></div>
-<div class="overlay" id="ovAdmin" onclick="if(event.target===this)closeAdmin()"><div class="sheet"><h3 class="pixel" style="font-size:13px">МОДЕРАЦИЯ — FIREBASE</h3><p>Данные из /pending. Принять — переносит в /mods и удаляет из /pending.</p><div id="adminList"></div><div class="row"><button class="btn-dark" onclick="closeAdmin()">Закрыть</button></div></div></div>
+<!-- МОДЕРАЦИЯ -->
+<div class="screen" id="screen-admin">
+<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">МОДЕРАЦИЯ</h2><p style="font-size:12px;color:#8AA39B">Supabase / mods где status = pending</p></div></div>
+<div id="adminList"></div>
+</div>
+
+<!-- СТРАНИЦА МОДА -->
+<div class="screen" id="screen-mod">
+<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">МОД</h2></div></div>
+<div id="modSheet" style="background:var(--card);border:1px solid var(--line);padding:16px"></div>
+</div>
+
+</main>
+</div>
+
+<nav class="bottom-nav"><div class="bottom-in">
+<button class="bn-btn active" id="bn-home" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v12a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21V12h6v9"/></svg>Главная</button>
+<button class="bn-plus" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="bn-btn" id="bn-filters" onclick="goScreen('filters')"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Фильтры</button>
+</div></nav>
+
 <div class="toast" id="toast"></div>
 
-<script type="importmap">
-{"imports":{
-"firebase/app":"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
-"firebase/database":"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js",
-"firebase/storage":"https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js",
-"firebase/auth":"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"
-}}
-</script>
-
-<script type="module">
-import { initializeApp } from "firebase/app";
-import { getDatabase, ref, onValue, push, set, remove, update, get } from "firebase/database";
-import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "firebase/storage";
-import { getAuth, signInAnonymously } from "firebase/auth";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyD0U_7IJTQS_Lo6vMVp4l4_wIYlvxeG8Rg",
-  authDomain: "bitrate-71684.firebaseapp.com",
-  databaseURL: "https://bitrate-71684-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "bitrate-71684",
-  storageBucket: "bitrate-71684.firebasestorage.app",
-  messagingSenderId: "794345122154",
-  appId: "1:794345122154:web:286d09853f4d217c895d13",
-  measurementId: "G-339S3WH8RN"
-};
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const storage = getStorage(app);
-const auth = getAuth(app);
+<script>
+// ===== ТВОИ ДАННЫЕ SUPABASE =====
+const SUPABASE_URL = "https://ptaturvktkkhiyhdmoyi.supabase.co";
+const SUPABASE_KEY = "sb_publishable_AENPQw4S8-6qHc-wkz4kGQ_YKnWWTPP";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let ours=[], pending=[], curGame='all', curType='all', curSource='ours', currentList=[], picked=null;
 
-window.toggleFilters=()=>document.getElementById('filterPanel').classList.toggle('open');
-window.setGame=(g,el)=>{curGame=g;document.querySelectorAll('#gameChips .chip').forEach(c=>c.classList.remove('on'));if(el)el.classList.add('on');render();};
-window.setType=(t,el)=>{curType=t;document.querySelectorAll('#typeChips .chip').forEach(c=>c.classList.remove('on'));if(el)el.classList.add('on');render();};
-window.setSource=(s,el)=>{
-curSource=s;
-document.querySelectorAll('#segSource .chip').forEach(c=>c.classList.remove('on'));
-document.querySelectorAll('.nav-btn').forEach(c=>c.classList.remove('active'));
-if(el && el.classList.contains('chip')) el.classList.add('on');
-if(s==='ours') document.getElementById('hint').textContent='Наш каталог — Firebase Realtime Database /mods';
-if(s==='modrinth') document.getElementById('hint').textContent='Источник: Modrinth API';
-if(s==='horizon') document.getElementById('hint').textContent='Источник: Реестр Horizon';
-if(s==='modrinth') loadModrinth(); else if(s==='horizon') loadHorizon(); else render();
-};
-window.resetFilters=()=>{curGame='all';curType='all';document.getElementById('loader').value='all';document.getElementById('sort').value='dl';document.getElementById('ver').value='all';document.getElementById('q').value='';document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));document.querySelectorAll('#gameChips .chip')[0].classList.add('on');document.querySelectorAll('#typeChips .chip')[0].classList.add('on');render();};
-window.onSearch=()=>{ if(curSource==='modrinth') loadModrinth(); else render(); };
+function goScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  document.querySelectorAll('.bn-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(name==='home') document.getElementById('bn-home')?.classList.add('active');
+  if(name==='filters') document.getElementById('bn-filters')?.classList.add('active');
+  if(name==='admin') renderAdmin();
+  window.scrollTo(0,0);
+}
+function applyFilters(){ goScreen('home'); toast('Фильтры применены'); }
+function setGame(g,el){curGame=g;document.querySelectorAll('#gameChips .chip').forEach(c=>c.classList.remove('on'));if(el)el.classList.add('on');render();}
+function setType(t,el){curType=t;document.querySelectorAll('#typeChips .chip').forEach(c=>c.classList.remove('on'));if(el)el.classList.add('on');render();}
+function setSource(s,el){
+  curSource=s;
+  document.querySelectorAll('#segSource .chip').forEach(c=>c.classList.remove('on'));
+  if(el) el.classList.add('on');
+  if(s==='ours') document.getElementById('hint').textContent='Наш каталог — Supabase, только approved';
+  if(s==='modrinth') document.getElementById('hint').textContent='Источник: Modrinth API';
+  if(s==='horizon') document.getElementById('hint').textContent='Источник: Horizon';
+  if(s==='modrinth') loadModrinth(); else if(s==='horizon') loadHorizon(); else render();
+}
+function resetFilters(){curGame='all';curType='all';document.getElementById('loader').value='all';document.getElementById('sort').value='dl';document.getElementById('ver').value='all';document.getElementById('q').value='';document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));document.querySelectorAll('#gameChips .chip')[0].classList.add('on');document.querySelectorAll('#typeChips .chip')[0].classList.add('on');render();}
+function onSearch(){ if(curSource==='modrinth') loadModrinth(); else render(); }
 
 async function loadModrinth(){
-let q=document.getElementById('q').value||'';
-try{
-let r=await fetch(`https://api.modrinth.com/v2/search?query=${encodeURIComponent(q)}&limit=18`);
-let j=await r.json();
-let list=j.hits.map(h=>({id:'mr-'+h.project_id,name:h.title,desc:h.description,game:'java',type:h.project_type||'mod',loader:'fabric',dl:h.downloads,ver:'Modrinth',author:h.author,verified:true,url:'https://modrinth.com/mod/'+h.slug,full:h.description,img:h.icon_url||''}));
-currentList=list; renderList(list,'Modrinth API — '+list.length+' найдено');
-}catch(e){toast('Modrinth не отвечает');}
+  let q=document.getElementById('q').value||'';
+  try{
+    let r=await fetch(`https://api.modrinth.com/v2/search?query=${encodeURIComponent(q)}&limit=18`);
+    let j=await r.json();
+    let list=j.hits.map(h=>({id:'mr-'+h.project_id,name:h.title,desc:h.description,game:'java',type:h.project_type||'mod',loader:'fabric',dl:h.downloads,ver:'Modrinth',author:h.author,verified:true,url:'https://modrinth.com/mod/'+h.slug,full:h.description,img:h.icon_url||''}));
+    currentList=list; renderList(list,'Modrinth API — '+list.length+' найдено');
+  }catch(e){toast('Modrinth не отвечает');}
 }
 function loadHorizon(){
-document.getElementById('count').textContent='Horizon';
-document.getElementById('grid').innerHTML=`<div class="empty"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5l3 3"/></svg><b>Реестр Horizon</b><p>Полный список — на playhorizon.dev/mods</p><button class="btn-teal" style="padding:10px 16px;border-radius:10px;margin-top:10px" onclick="window.open('https://playhorizon.dev/mods','_blank')">Открыть playhorizon.dev</button></div>`;
+  document.getElementById('grid').innerHTML=`<div class="empty"><b>Реестр Horizon</b><p>Полный список — на playhorizon.dev/mods</p><button class="btn-teal" style="padding:10px 16px;margin-top:10px" onclick="window.open('https://playhorizon.dev/mods','_blank')">Открыть playhorizon.dev</button></div>`;
+}
+
+async function loadFromSupabase(){
+  document.getElementById('sbStatus').textContent='Загружаю...';
+  // Одобренные
+  let { data: approved, error: e1 } = await supabaseClient.from('mods').select('*').eq('status','approved').order('created_at',{ascending:false});
+  if(e1){ document.getElementById('sbStatus').textContent='Ошибка: '+e1.message; document.getElementById('hint').textContent='Ошибка Supabase: '+e1.message+' — проверь что создал таблицу mods и политики'; return; }
+  ours = (approved||[]).map(m=>({ id:'sb-'+m.id, sbId:m.id, name:m.name, desc:m.description||'', game:m.game, type:m.type||'mod', loader:m.loader||'', ver:m.version||'', author:m.author||'@you', dl:m.downloads||0, file_url:m.file_url, file_name:m.file_name, full:m.description||'', verified:true }));
+  // На проверке
+  let { data: pend } = await supabaseClient.from('mods').select('*').eq('status','pending').order('created_at',{ascending:false});
+  pending = (pend||[]).map(m=>({ sbId:m.id, name:m.name, desc:m.description||'', game:m.game, fileName:m.file_name, file_url:m.file_url }));
+  document.getElementById('pendingCountPC').textContent = pending.length;
+  document.getElementById('sbStatus').textContent = 'online • '+ours.length+' модов • '+pending.length+' на проверке';
+  if(curSource==='ours') render();
 }
 
 function render(){
-let q=document.getElementById('q').value.toLowerCase();
-let loader=document.getElementById('loader').value;
-let sort=document.getElementById('sort').value;
-let ver=document.getElementById('ver').value;
-let list=ours.filter(m=>(curGame==='all'||m.game===curGame)&&(curType==='all'||m.type===curType)&&(loader==='all'||m.loader===loader)&&(ver==='all'||m.ver===ver)&&(m.name+m.desc).toLowerCase().includes(q));
-if(sort==='dl')list.sort((a,b)=>b.dl-a.dl);
-if(sort==='new')list.sort((a,b)=>new Date(b.date)-new Date(a.date));
-if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
-currentList=list;
-if(list.length===0){
-document.getElementById('count').textContent='0 модов • Firebase';
-document.getElementById('grid').innerHTML=`<div class="empty"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b>Каталог пуст</b><p>Нажми <b>Добавить</b> и загрузи первый мод.<br>После проверки он появится здесь у всех.</p><button class="btn-teal" style="padding:11px 18px;border-radius:10px;margin-top:8px" onclick="openUpload()">Добавить мод</button></div>`;
-return;
+  let q=document.getElementById('q').value.toLowerCase();
+  let loader=document.getElementById('loader').value;
+  let sort=document.getElementById('sort').value;
+  let ver=document.getElementById('ver').value;
+  let list=ours.filter(m=>(curGame==='all'||m.game===curGame)&&(curType==='all'||m.type===curType)&&(loader==='all'||m.loader===loader)&&(ver==='all'||m.ver===ver)&&(m.name+m.desc).toLowerCase().includes(q));
+  if(sort==='dl')list.sort((a,b)=>b.dl-a.dl);
+  if(sort==='new')list.sort((a,b)=>new Date(b.ver)-new Date(a.ver));
+  if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
+  currentList=list;
+  if(list.length===0){
+    document.getElementById('grid').innerHTML=`<div class="empty"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b>Каталог пуст</b><p>Нажми <b>Добавить</b> и загрузи первый мод.<br>После проверки он появится здесь у всех.</p><button class="btn-teal" style="padding:11px 18px;margin-top:8px" onclick="goScreen('add')">Добавить мод</button></div>`;
+    let c=document.getElementById('count'); if(c) c.textContent='0 модов';
+    return;
+  }
+  renderList(list, list.length+' модов • Supabase');
 }
-renderList(list, list.length+' модов • Firebase');
-}
-function getIconSVG(m){
-if(m.img) return `<img src="${m.img}" alt="">`;
-if(m.game==='rust') return `<div class="ph" style="background:#5B21B6;width:100%;height:100%;display:flex;align-items:center;justify-content:center">RUST</div>`;
-if(m.game==='java') return `<div class="ph" style="background:#1E3A1E;width:100%;height:100%;display:flex;align-items:center;justify-content:center">JAVA</div>`;
-return `<div class="ph" style="background:#6B2D2D;width:100%;height:100%;display:flex;align-items:center;justify-content:center">BEDROCK</div>`;
+function getIcon(m){
+  if(m.img) return `<img src="${m.img}" alt="">`;
+  if(m.game==='rust') return `<div class="ph" style="background:#5B21B6;width:100%;height:100%;display:flex;align-items:center;justify-content:center">RUST</div>`;
+  if(m.game==='java') return `<div class="ph" style="background:#1E3A1E;width:100%;height:100%;display:flex;align-items:center;justify-content:center">JAVA</div>`;
+  return `<div class="ph" style="background:#6B2D2D;width:100%;height:100%;display:flex;align-items:center;justify-content:center">BEDROCK</div>`;
 }
 function renderList(list,msg){
-document.getElementById('count').textContent=msg;
-document.getElementById('grid').innerHTML=list.map(m=>`
-<article class="card" onclick="openMod('${m.id}')">
-<div class="card-img">${getIconSVG(m)}<span class="badge">${m.game.toUpperCase()} • ${m.type}</span></div>
-<div class="card-body"><h3>${m.name}</h3><p>${m.desc}</p>
-<div class="meta"><span>⬇ <b>${m.dl||0}</b></span><span>${m.ver}</span><span>${m.author}</span><span class="ver"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Проверено</span></div>
-<div class="card-actions"><button class="btn-dl" onclick="event.stopPropagation();downloadMod('${m.id}')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Скачать</button><button class="btn-ghost" onclick="event.stopPropagation();openMod('${m.id}')">Описание</button></div>
-</div></article>`).join('');
+  let c=document.getElementById('count'); if(c) c.textContent=msg;
+  document.getElementById('grid').innerHTML=list.map(m=>`
+  <article class="card" onclick="openMod('${m.id}')">
+  <div class="card-img">${getIcon(m)}<span class="badge">${m.game.toUpperCase()} • ${m.type}</span></div>
+  <div class="card-body"><h3>${m.name}</h3><p>${m.desc}</p>
+  <div class="meta"><span>⬇ <b>${m.dl||0}</b></span><span>${m.ver}</span><span>${m.author}</span><span class="ver"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Проверено</span></div>
+  <div class="card-actions"><button class="btn-dl" onclick="event.stopPropagation();downloadMod('${m.id}')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Скачать</button><button class="btn-ghost" onclick="event.stopPropagation();openMod('${m.id}')">Описание</button></div>
+  </div></article>`).join('');
 }
-window.openMod=(id)=>{
-let m=currentList.find(x=>x.id==id)||ours.find(x=>x.id==id); if(!m) return;
-document.getElementById('modSheet').innerHTML=`
-<h3 class="pixel" style="font-size:13px">${m.name}</h3>
-<p>${m.full||m.desc}</p>
-<p><b>Автор:</b> ${m.author} • <b>Версия:</b> ${m.ver} • <b>Загрузчик:</b> ${m.loader}<br>${m.url?`<b>Оригинал:</b> <a href="${m.url}" target="_blank" style="color:#22A08C">${m.url}</a>`:''}<br>${m.fileURL?`<b>Файл:</b> <a href="${m.fileURL}" target="_blank" style="color:#22A08C">Скачать из Firebase Storage</a>`:''}<br>${m.fileName?`<b>Файл:</b> ${m.fileName}`:''}</p>
-<p><b>Как установить:</b><br>${m.game==='rust'?'Кинуть .hmod в horizon-mods/ и добавить mod.'+m.name.toLowerCase().replace(/ /g,'')+':true в horizon-mods.txt':m.game==='java'?'Кинуть .jar в .minecraft/mods/':'Кинуть .mcaddon в Minecraft'}</p>
-<div class="row"><button class="btn-dark" onclick="closeMod()">Закрыть</button><button class="btn-teal" onclick="downloadMod('${m.id}')">Скачать</button></div>`;
-document.getElementById('ovMod').classList.add('open');
-};
-window.closeMod=()=>document.getElementById('ovMod').classList.remove('open');
-window.downloadMod=(id)=>{
-let m=currentList.find(x=>x.id==id)||ours.find(x=>x.id==id); if(!m) return;
-if(m.fileURL){ window.open(m.fileURL,'_blank'); }
-else if(m.url){ window.open(m.url,'_blank'); }
-else toast('У этого мода нет файла в Storage');
- // счётчик скачиваний в Firebase
- if(m.fbKey){ update(ref(db,'mods/'+m.fbKey),{dl:(m.dl||0)+1}); }
-};
-window.openUpload=()=>document.getElementById('ovUpload').classList.add('open');
-window.closeUpload=()=>document.getElementById('ovUpload').classList.remove('open');
-window.onFile=(f)=>{if(!f)return;picked=f;document.getElementById('mname').value=document.getElementById('mname').value||f.name.replace(/\.[^.]+$/,'');toast('Файл '+f.name+' принят');};
+function openMod(id){
+  let m=currentList.find(x=>x.id==id)||ours.find(x=>x.id==id); if(!m) return;
+  document.getElementById('modSheet').innerHTML=`
+  <h3 class="pixel" style="font-size:13px">${m.name}</h3>
+  <p>${m.full||m.desc}</p>
+  <p><b>Автор:</b> ${m.author} • <b>Версия:</b> ${m.ver} • <b>Загрузчик:</b> ${m.loader}<br>${m.url?`<b>Оригинал:</b> <a href="${m.url}" target="_blank" style="color:#22A08C">${m.url}</a>`:''}<br>${m.file_url?`<b>Файл:</b> <a href="${m.file_url}" target="_blank" style="color:#22A08C">Скачать из Supabase Storage</a>`:m.file_name?`<b>Файл:</b> ${m.file_name}`:''}</p>
+  <p><b>Как установить:</b><br>${m.game==='rust'?'Кинуть .hmod в horizon-mods/':m.game==='java'?'Кинуть .jar в .minecraft/mods/':'Кинуть .mcaddon в Minecraft'}</p>
+  <div class="row"><button class="btn-dark" onclick="goScreen('home')">Назад</button><button class="btn-teal" onclick="downloadMod('${m.id}')">Скачать</button></div>`;
+  goScreen('mod');
+}
+async function downloadMod(id){
+  let m=currentList.find(x=>x.id==id)||ours.find(x=>x.id==id); if(!m) return;
+  if(m.file_url){ window.open(m.file_url,'_blank'); }
+  else if(m.url){ window.open(m.url,'_blank'); }
+  else toast('У этого мода нет файла');
+  if(m.sbId){
+    await supabaseClient.from('mods').update({ downloads: (m.dl||0)+1 }).eq('id', m.sbId);
+  }
+}
+function onFile(f){if(!f)return;picked=f;document.getElementById('mname').value=document.getElementById('mname').value||f.name.replace(/\.[^.]+$/,'');document.getElementById('pickedFile').textContent='Выбран: '+f.name+' ('+(f.size/1024).toFixed(0)+' KB)';toast('Файл '+f.name+' принят');}
 let drop=document.getElementById('drop');
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');onFile(e.dataTransfer.files[0])};
-window.submitMod=async()=>{
-let name=document.getElementById('mname').value||(picked?picked.name:'Без названия');
-let desc=document.getElementById('mdesc').value||'Без описания';
-let game=document.getElementById('mgame').value;
-let ext=picked?picked.name.split('.').pop().toLowerCase():'';
-if(game==='rust' && ext && ext!=='hmod'){toast('Для Rust только .hmod!');return;}
-let btn=document.getElementById('uploadBtn'); btn.textContent='Загружаю в Firebase...'; btn.disabled=true;
-closeUpload(); document.getElementById('queue').classList.add('show'); document.getElementById('qname').textContent=name;
-document.getElementById('qstatus').textContent='Загрузка файла в Storage...'; document.getElementById('qbar').style.width='30%';
-try{
-let fileURL='', fileName=picked?picked.name:'';
-if(picked){
-let storageRef=sRef(storage,'mods/'+Date.now()+'_'+picked.name);
-await uploadBytes(storageRef, picked);
-fileURL=await getDownloadURL(storageRef);
+
+async function submitMod(){
+  let name=document.getElementById('mname').value||(picked?picked.name:'Без названия');
+  let desc=document.getElementById('mdesc').value||'Без описания';
+  let game=document.getElementById('mgame').value;
+  let ext=picked?picked.name.split('.').pop().toLowerCase():'';
+  if(game==='rust' && ext && ext!=='hmod'){toast('Для Rust только .hmod!');return;}
+  if(!picked){toast('Выбери файл!');return;}
+  let btn=document.getElementById('uploadBtn'); btn.textContent='Загружаю в Supabase...'; btn.disabled=true;
+  goScreen('home');
+  document.getElementById('queue').classList.add('show'); document.getElementById('qname').textContent=name;
+  document.getElementById('qstatus').textContent='Загрузка файла в Storage bucket mods...'; document.getElementById('qbar').style.width='30%';
+  try{
+    let filePath = Date.now()+'_'+picked.name;
+    let { data: up, error: upErr } = await supabaseClient.storage.from('mods').upload(filePath, picked);
+    if(upErr) throw upErr;
+    let { data: pub } = supabaseClient.storage.from('mods').getPublicUrl(filePath);
+    let file_url = pub.publicUrl;
+    document.getElementById('qstatus').textContent='Файл загружен, запись в базу...'; document.getElementById('qbar').style.width='70%';
+    let { error: dbErr } = await supabaseClient.from('mods').insert({
+      name, description: desc, game, type:'mod',
+      loader: game==='rust'?'horizon':game==='java'?'fabric':'vanilla',
+      version: game==='rust'?'26.3':game==='java'?'1.21':'bedrock',
+      author:'@you', file_url, file_name: picked.name, downloads:0, status:'pending'
+    });
+    if(dbErr) throw dbErr;
+    document.getElementById('qstatus').textContent='Готово — ждёт модератора'; document.getElementById('qbar').style.width='100%';
+    toast('Мод '+name+' отправлен на проверку в Supabase');
+    await loadFromSupabase();
+  }catch(e){
+    console.error(e);
+    document.getElementById('qstatus').textContent='Ошибка: '+e.message;
+    toast('Ошибка: '+e.message+' — проверь что создал bucket mods как Public и таблицу mods');
+  }
+  btn.textContent='Отправить на проверку'; btn.disabled=false; picked=null;
 }
-document.getElementById('qstatus').textContent='Запись в /pending...'; document.getElementById('qbar').style.width='70%';
-let newRef=push(ref(db,'pending'));
-await set(newRef,{name,desc,game,type:'mod',loader:game==='rust'?'horizon':game==='java'?'fabric':'vanilla',ver:game==='rust'?'26.3':game==='java'?'1.21':'bedrock',author:'@you',date:new Date().toISOString(),fileName,fileURL,dl:0});
-document.getElementById('qstatus').textContent='Готово — ждёт модератора в админке'; document.getElementById('qbar').style.width='100%';
-toast('Мод '+name+' отправлен в Firebase на проверку');
-}catch(e){ console.error(e); toast('Ошибка Firebase: '+e.message); document.getElementById('qstatus').textContent='Ошибка: '+e.message; }
-btn.textContent='Отправить на проверку'; btn.disabled=false; picked=null;
-};
-window.openAdmin=()=>{document.getElementById('ovAdmin').classList.add('open');renderAdmin();};
-window.closeAdmin=()=>document.getElementById('ovAdmin').classList.remove('open');
 function renderAdmin(){
-document.getElementById('adminList').innerHTML = pending.length? pending.map(p=>`<div class="admin-item"><div><b>${p.name}</b><br><small style="color:#8AA39B">${p.game} • ${p.fileName||'—'} • ${p.desc}</small></div><div style="display:flex;gap:6px"><button class="btn-teal" style="padding:8px 12px;border-radius:8px" onclick="approvePending('${p.fbKey}')">Принять</button><button class="btn-dark" style="padding:8px 12px;border-radius:8px" onclick="rejectPending('${p.fbKey}')">Отклонить</button></div></div>`).join('') : '<p style="color:#8AA39B;margin-top:8px">Очередь пуста.</p>';
+  document.getElementById('adminList').innerHTML = pending.length? pending.map(p=>`<div class="admin-item"><div><b>${p.name}</b><br><small style="color:#8AA39B">${p.game} • ${p.fileName||p.file_name||'—'} • ${p.desc}</small></div><div style="display:flex;gap:6px"><button class="btn-teal" style="padding:8px 12px" onclick="approvePending(${p.sbId})">Принять</button><button class="btn-dark" style="padding:8px 12px" onclick="rejectPending(${p.sbId})">Отклонить</button></div></div>`).join('') : '<p style="color:#8AA39B;margin-top:8px">Очередь пуста.</p>';
 }
-window.approvePending=async(fbKey)=>{
-let p=pending.find(x=>x.fbKey===fbKey); if(!p) return;
-let newRef=push(ref(db,'mods'));
-await set(newRef,{...p, verified:true});
-await remove(ref(db,'pending/'+fbKey));
-toast('Мод '+p.name+' опубликован в Firebase');
-};
-window.rejectPending=async(fbKey)=>{
-let p=pending.find(x=>x.fbKey===fbKey);
-await remove(ref(db,'pending/'+fbKey));
-toast('Мод '+(p?p.name:'')+' отклонён');
-};
-window.toast=(t)=>{let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)};
+async function approvePending(sbId){
+  let { error } = await supabaseClient.from('mods').update({ status:'approved' }).eq('id', sbId);
+  if(error){ toast('Ошибка: '+error.message); return; }
+  toast('Мод опубликован');
+  await loadFromSupabase(); renderAdmin();
+}
+async function rejectPending(sbId){
+  let { error } = await supabaseClient.from('mods').delete().eq('id', sbId);
+  if(error){ toast('Ошибка: '+error.message); return; }
+  toast('Мод отклонён');
+  await loadFromSupabase(); renderAdmin();
+}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3000)}
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='k'){e.preventDefault();document.getElementById('q').focus()}});
-
-// FIREBASE LISTENERS — живой каталог
-try{
-await signInAnonymously(auth);
-document.getElementById('fbStatus').textContent='bitrate-71684 • online';
-}catch(e){ document.getElementById('fbStatus').textContent='Auth: '+e.message; }
-
-onValue(ref(db,'mods'),(snap)=>{
-let val=snap.val()||{};
-ours=Object.entries(val).map(([k,v])=>({...v, id:k, fbKey:k, img:v.img||'', dl:v.dl||0}));
-if(curSource==='ours') render();
-});
-onValue(ref(db,'pending'),(snap)=>{
-let val=snap.val()||{};
-pending=Object.entries(val).map(([k,v])=>({...v, fbKey:k}));
-document.getElementById('pendingCount').textContent=pending.length;
-if(document.getElementById('ovAdmin').classList.contains('open')) renderAdmin();
-});
-render();
+loadFromSupabase();
 </script>
 </body>
 </html>
