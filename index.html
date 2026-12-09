@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>modscodes — Вход + Админка</title>
+<title>modscodes</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -18,11 +18,7 @@ svg{display:block;flex-shrink:0}
 .logo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .logo-ic{width:38px;height:38px;background:var(--teal);border:2px solid #000;display:flex;align-items:center;justify-content:center}
 .logo-ic svg{width:22px;height:22px;fill:#fff}
-.logo b{font-size:12px}
-.logo span{font-size:10px;color:var(--muted)}
 .me-box{background:var(--card);border:1px solid var(--line);padding:12px;margin-bottom:14px}
-.me-box b{font-size:14px}
-.me-box span{font-size:11px;color:var(--muted)}
 .me-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .tag{font-size:10px;font-weight:800;padding:4px 7px;background:#1A2422;border:1px solid var(--line)}
 .tag.admin{background:#C62828;color:#fff;border-color:#C62828}
@@ -34,10 +30,7 @@ svg{display:block;flex-shrink:0}
 .main{flex:1;min-width:0;padding:20px 20px 100px}
 .topbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .pc-add{margin-left:auto;background:var(--teal);color:#fff;padding:11px 18px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 #0F5A4E}
-.pc-add:active{transform:translateY(2px);box-shadow:0 2px 0 #0F5A4E}
-.pc-add svg{width:16px;height:16px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round}
-.screen{display:none}
-.screen.active{display:block}
+.screen{display:none}.screen.active{display:block}
 .search{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:14px 16px}
 .search svg{width:20px;height:20px;fill:#fff}
 .search input{flex:1;background:none;border:none;outline:none;color:#fff;font-family:'Press Start 2P';font-size:11px}
@@ -56,13 +49,12 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 .card:hover{border-color:var(--teal)}
 .card-img{width:118px;flex-shrink:0;min-height:118px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#333}
 .card-img img{width:100%;height:100%;object-fit:cover}
-.card-img .ph{color:#fff;font-family:'Press Start 2P';font-size:9px;line-height:1.6;text-align:center;padding:8px}
+.card-img .ph{color:#fff;font-family:'Press Start 2P';font-size:9px;text-align:center;padding:8px}
 .card-img .badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);font-size:10px;font-weight:700;padding:4px 7px}
 .card-body{flex:1;padding:14px;min-width:0}
 .card-body h3{font-size:15px;line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .card-body p{font-size:13px;color:var(--muted);line-height:1.5;margin:5px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
-.meta b{color:#fff}
 .ver{color:#4ADE80;font-weight:700;display:flex;align-items:center;gap:4px}
 .ver svg{width:13px;height:13px;stroke:#4ADE80;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .card-actions{display:flex;gap:8px;margin-top:11px}
@@ -72,6 +64,7 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 .empty{background:var(--card);border:1px dashed var(--line);padding:36px 20px;text-align:center;color:var(--muted);line-height:1.6}
 .empty svg{width:44px;height:44px;stroke:var(--muted);fill:none;stroke-width:1.5;margin:0 auto 10px}
 .empty b{color:#fff;font-size:15px}
+/* НИЖНЯЯ ПАНЕЛЬ - ТЕПЕРЬ ГЛАВНАЯ / + / НАСТРОЙКИ */
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#1A2422;border-top:1px solid var(--line);display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .bottom-in{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:8px}
 .bn-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;color:var(--muted);font-size:11px;font-weight:600}
@@ -88,28 +81,25 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 .inp{width:100%;background:#121A18;border:1px solid var(--line);color:#fff;padding:12px;outline:none;font-family:'Rubik';margin-top:8px}
 .inp:focus{border-color:var(--teal)}
 .moder{background:#2A2A1A;border:1px solid #5A4A00;padding:12px;font-size:12px;line-height:1.6;margin-top:10px;color:#E8DFA0}
-.row{display:flex;gap:8px;margin-top:14px}
-.row>*{flex:1}
+.row{display:flex;gap:8px;margin-top:14px}.row>*{flex:1}
 .btn-dark{background:#121A18;border:1px solid var(--line);padding:12px;font-weight:700;color:#fff}
 .btn-teal{background:var(--teal);padding:12px;font-weight:700;color:#fff}
 .btn-red{background:#C62828;padding:12px;font-weight:700;color:#fff}
-.queue{display:none;background:#17332E;border:1px solid var(--teal);padding:12px;margin-top:14px;font-size:12px;line-height:1.6}
-.queue.show{display:block}
-.bar{height:8px;background:#121A18;margin-top:8px;overflow:hidden}
-.bar i{display:block;height:100%;width:0%;background:var(--teal2);transition:.4s}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#0F1513;border:1px solid var(--line);padding:12px 16px;font-size:13px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.queue{display:none;background:#17332E;border:1px solid var(--teal);padding:12px;margin-top:14px;font-size:12px;line-height:1.6}.queue.show{display:block}
+.bar{height:8px;background:#121A18;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0%;background:var(--teal2);transition:.4s}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#0F1513;border:1px solid var(--line);padding:12px 16px;font-size:13px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .admin-item{background:#121A18;border:1px solid var(--line);padding:12px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
 .user-item{background:#121A18;border:1px solid var(--line);padding:12px;margin-top:8px}
-.user-item b{font-size:14px}
+.settings-card{background:var(--card);border:1px solid var(--line);padding:14px;margin-bottom:12px}
+.settings-card h3{font-size:13px;margin-bottom:8px}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.settings-row:last-child{border-bottom:none}
+.settings-row small{color:var(--muted);font-size:11px}
+.settings-row .go{font-size:18px;color:var(--muted)}
 .status-dot{width:8px;height:8px;background:#4ADE80;box-shadow:0 0 6px #4ADE80;display:inline-block}
-.auth-box{max-width:420px;margin:40px auto;background:var(--card);border:1px solid var(--line);padding:22px}
-.auth-box h2{font-size:16px}
-.auth-box p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
-.tabs{display:flex;gap:8px;margin:14px 0}
-.tabs button{flex:1;padding:10px;background:#1A2422;border:1px solid var(--line);font-weight:700}
-.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-@media(min-width:900px){.sidebar{display:flex}.main{padding:24px 28px 40px}.bottom-nav{display:none}.main{padding-bottom:40px}.list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card-img{width:132px}.search{padding:16px 18px}.filter-row{max-width:720px}}
+.auth-box{max-width:420px;margin:20px auto;background:var(--card);border:1px solid var(--line);padding:22px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;padding:10px;background:#1A2422;border:1px solid var(--line);font-weight:700}.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media(min-width:900px){.sidebar{display:flex}.main{padding:24px 28px 40px}.bottom-nav{display:none}.main{padding-bottom:40px}.list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card-img{width:132px}}
 @media(min-width:1200px){.list{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:899px){.pc-add{display:none}.main{padding:14px 14px 110px}.card-img{width:96px;min-height:96px}}
 </style>
@@ -119,67 +109,76 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 <div class="app">
 <aside class="sidebar">
 <div class="logo"><div class="logo-ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 8l10 6 10-6-10-6zM2 13l10 6 10-6"/></svg></div><div><b>modscodes</b><br><span>Java • Bedrock • Rust</span></div></div>
-<div class="me-box" id="meBox">
-<div><b id="meName">Гость</b><br><span id="meRole">Не вошёл</span></div>
-<div class="me-tags" id="meTags"></div>
-<div style="display:flex;gap:6px;margin-top:10px"><button class="btn-ghost" style="flex:1" onclick="goScreen('auth')">Войти</button><button class="btn-ghost" style="flex:1;display:none" id="logoutBtn" onclick="logout()">Выйти</button></div>
-</div>
+<div class="me-box"><div><b id="meName">Гость</b><br><span id="meRole" style="font-size:11px;color:#8AA39B">Не вошёл</span></div><div class="me-tags" id="meTags"></div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn-ghost" style="flex:1" onclick="goScreen('auth')">Войти</button><button class="btn-ghost" style="flex:1;display:none" id="logoutBtn" onclick="logout()">Выйти</button></div></div>
 <button class="nav-btn active" onclick="goScreen('home',this)"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v12a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21V12h6v9"/></svg>Каталог</button>
-<button class="nav-btn" onclick="goScreen('filters',this)"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Фильтры</button>
-<button class="nav-btn" onclick="goScreen('add',this)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить мод</button>
+<button class="nav-btn" onclick="goScreen('settings',this)"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51h.01a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Настройки</button>
 <button class="nav-btn" id="adminNav" style="display:none" onclick="goScreen('admin',this)"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z"/><path d="M9 12l2 2 4-4"/></svg>Админка <span id="pendingCountPC" style="margin-left:auto;background:#1E8A7A;padding:3px 7px;font-size:11px;color:#fff">0</span></button>
 <button class="nav-btn" id="usersNav" style="display:none" onclick="goScreen('users',this)"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 10-4-4 4 4 0 004 4zM4 20c0-3.5 3.5-6 8-6s8 2.5 8 6"/></svg>Пользователи</button>
-<div class="side-foot"><span class="status-dot"></span> <b>Supabase</b><br><span id="sbStatus">Подключаю...</span><br><br>Rust 26.3 — только .hmod<br>Java — .jar / .mrpack</div>
+<div class="side-foot"><span class="status-dot"></span> <b>Supabase</b><br><span id="sbStatus">Подключаю...</span></div>
 </aside>
 
 <main class="main">
+
 <!-- ВХОД -->
 <div class="screen" id="screen-auth">
 <div class="auth-box">
 <h2 class="pixel" style="font-size:14px">ВХОД / РЕГИСТРАЦИЯ</h2>
-<p>Вход по логину и паролю. Логин <b style="color:#fff">tomatik_dev</b> — главный админ, ему админка выдаётся автоматически.</p>
+<p style="font-size:13px;color:#8AA39B;margin-top:6px;line-height:1.5">Вход по логину и паролю. <b style="color:#fff">tomatik_dev</b> — главный админ.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="setAuthTab('login')">Войти</button><button id="tabReg" onclick="setAuthTab('register')">Регистрация</button></div>
 <input class="inp" id="authLogin" placeholder="Логин — например tomatik_dev">
 <input class="inp" id="authPass" type="password" placeholder="Пароль">
 <div class="row"><button class="btn-dark" onclick="goScreen('home')">Назад</button><button class="btn-teal" id="authBtn" onclick="doAuth()">Войти</button></div>
 <p id="authMsg" style="font-size:12px;color:#F87171"></p>
-<p style="font-size:11px">Логин превратится в почту login@modscodes.local внутри Supabase. Пароль — твой, никому не показываем.</p>
 </div>
 </div>
 
 <!-- ГЛАВНАЯ -->
 <div class="screen active" id="screen-home">
-<div class="topbar"><div><h1 class="pixel" style="font-size:14px">MODSCODES</h1><p>Каталог модов • Supabase</p></div>
-<button class="pc-add" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить мод</button></div>
-<label class="search">
-<svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-<input id="q" placeholder="ПОИСК..." oninput="onSearch()">
-</label>
-<div class="filter-row">
-<button class="filter-btn" onclick="goScreen('filters')">ФИЛЬТРЫ <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
-<button class="add-btn" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ДОБАВИТЬ</button>
-</div>
+<div class="topbar"><div><h1 class="pixel" style="font-size:14px">MODSCODES</h1><p>Каталог модов • Supabase</p></div><button class="pc-add" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить мод</button></div>
+<label class="search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="q" placeholder="ПОИСК..." oninput="onSearch()"></label>
+<div class="filter-row"><button class="filter-btn" onclick="goScreen('settings')">ФИЛЬТРЫ <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button><button class="add-btn" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ДОБАВИТЬ</button></div>
 <div id="hint" style="font-size:12px;color:#8AA39B;margin:6px 2px 12px">Загружаю...</div>
 <div class="list" id="grid"></div>
 <div id="queue" class="queue"><b>На проверке: <span id="qname">—</span></b><div id="qstatus">Загрузка...</div><div class="bar"><i id="qbar"></i></div></div>
 </div>
 
-<!-- ФИЛЬТРЫ -->
-<div class="screen" id="screen-filters">
-<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ФИЛЬТРЫ</h2></div></div>
-<div style="background:var(--card);border:1px solid var(--line);padding:16px">
-<div style="margin-bottom:16px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ИСТОЧНИК</label><div class="chips" id="segSource" style="margin-top:8px">
+<!-- НАСТРОЙКИ - ГЛАВНЫЙ ЭКРАН ВМЕСТО ФИЛЬТРОВ -->
+<div class="screen" id="screen-settings">
+<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">НАСТРОЙКИ</h2><p style="font-size:12px;color:#8AA39B">Тут всё — профиль, фильтры, админка</p></div></div>
+
+<!-- ПРОФИЛЬ -->
+<div class="settings-card">
+<h3>👤 ПРОФИЛЬ</h3>
+<div id="settingsProfile">
+<p style="font-size:13px;color:#8AA39B">Не вошёл</p>
+<button class="btn-teal" style="width:100%;margin-top:10px" onclick="goScreen('auth')">Войти / Зарегистрироваться</button>
+</div>
+</div>
+
+<!-- АДМИНКА - ТОЛЬКО ДЛЯ АДМИНОВ, ВИДНО ТОЛЬКО ЕСЛИ ТЫ АДМИН -->
+<div class="settings-card" id="settingsAdminCard" style="display:none;border-color:#C62828">
+<h3 style="color:#FF8A80">🛡 АДМИНКА — только для админов</h3>
+<p style="font-size:12px;color:#8AA39B">Ты — tomatik_dev / админ. Тут проверка модов и управление людьми.</p>
+<div class="settings-row" onclick="goScreen('admin')"><div><b>Модерация модов</b><br><small>На проверке: <span id="pendingCountSettings">0</span> • Принять / Отклонить</small></div><span class="go">›</span></div>
+<div class="settings-row" onclick="goScreen('users')"><div><b>Пользователи</b><br><small>Сделать админом / Снять админа • Дать галочку ✓ / Снять</small></div><span class="go">›</span></div>
+<div class="settings-row" onclick="goScreen('admin')"><div><b>Галочки модам</b><br><small>Дать / снять галочку моду на его странице</small></div><span class="go">›</span></div>
+</div>
+
+<!-- ФИЛЬТРЫ ВНУТРИ НАСТРОЕК -->
+<div class="settings-card">
+<h3>🔎 ФИЛЬТРЫ</h3>
+<div style="margin-bottom:14px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ИСТОЧНИК</label><div class="chips" id="segSource" style="margin-top:8px">
 <button class="chip on" onclick="setSource('ours',this)">Наш каталог</button>
 <button class="chip" onclick="setSource('modrinth',this)">Modrinth API</button>
 <button class="chip" onclick="setSource('horizon',this)">Horizon</button>
 </div></div>
-<div style="margin-bottom:16px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ИГРА</label><div class="chips" id="gameChips" style="margin-top:8px">
+<div style="margin-bottom:14px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ИГРА</label><div class="chips" id="gameChips" style="margin-top:8px">
 <button class="chip on" onclick="setGame('all',this)">Все</button>
 <button class="chip" onclick="setGame('java',this)">Java</button>
 <button class="chip" onclick="setGame('bedrock',this)">Bedrock</button>
 <button class="chip" onclick="setGame('rust',this)">Rust 26.3</button>
 </div></div>
-<div style="margin-bottom:16px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ТИП</label><div class="chips" id="typeChips" style="margin-top:8px">
+<div style="margin-bottom:14px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ТИП</label><div class="chips" id="typeChips" style="margin-top:8px">
 <button class="chip on" onclick="setType('all',this)">Все типы</button>
 <button class="chip" onclick="setType('mod',this)">Моды</button>
 <button class="chip" onclick="setType('shader',this)">Шейдеры</button>
@@ -191,9 +190,23 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 <div><label style="font-size:11px;color:#8AA39B;font-weight:700">Сортировка</label><select id="sort" onchange="render()"><option value="dl">По скачиваниям</option><option value="new">Новые</option><option value="name">По имени</option></select></div>
 </div>
 <div style="margin-top:12px"><label style="font-size:11px;color:#8AA39B;font-weight:700">Версия</label><select id="ver" onchange="render()"><option value="all">Все</option><option value="26.3">26.3</option><option value="1.21">1.21</option><option value="bedrock">Bedrock</option></select></div>
-<div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center"><span id="count" style="font-size:12px;color:#8AA39B">—</span><button style="font-size:12px;color:#fff;text-decoration:underline" onclick="resetFilters()">Сбросить</button></div>
+<div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><span id="count" style="font-size:12px;color:#8AA39B">—</span><button style="font-size:12px;color:#fff;text-decoration:underline" onclick="resetFilters()">Сбросить</button></div>
+<div class="row"><button class="btn-dark" onclick="goScreen('home')">Отмена</button><button class="btn-teal" onclick="goScreen('home');toast('Фильтры применены')">ПРИМЕНИТЬ →</button></div>
 </div>
-<div class="row"><button class="btn-dark" onclick="goScreen('home')">Отмена</button><button class="btn-teal" onclick="applyFilters()">ПРИМЕНИТЬ →</button></div>
+
+<!-- О ПРОЕКТЕ -->
+<div class="settings-card">
+<h3>ℹ️ О ПРОЕКТЕ</h3>
+<p style="font-size:12px;color:#8AA39B;line-height:1.6">modscodes • Supabase<br>Rust 26.3 — только .hmod<br>Java — .jar / .mrpack<br>Bedrock — .mcaddon<br><span id="sbStatus2">Подключаю...</span></p>
+<button class="btn-dark" style="width:100%;margin-top:10px" id="logoutBtn2" onclick="logout()">Выйти из аккаунта</button>
+</div>
+
+</div>
+
+<!-- ФИЛЬТРЫ - ОСТАВИЛ КАК ОТДЕЛЬНЫЙ, НО ТЕПЕРЬ НЕ НУЖЕН, ОТКРЫВАЕТСЯ ЧЕРЕЗ НАСТРОЙКИ -->
+<div class="screen" id="screen-filters">
+<div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ФИЛЬТРЫ</h2><p style="font-size:12px;color:#8AA39B">Теперь фильтры живут в Настройках</p></div></div>
+<button class="btn-teal" style="width:100%" onclick="goScreen('settings')">Открыть Настройки → Фильтры</button>
 </div>
 
 <!-- ДОБАВИТЬ -->
@@ -212,16 +225,13 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 
 <!-- АДМИНКА - МОДЫ -->
 <div class="screen" id="screen-admin">
-<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">АДМИНКА — МОДЫ</h2><p style="font-size:12px;color:#8AA39B">Только для админов. Ты — tomatik_dev</p></div></div>
+<div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">АДМИНКА — МОДЫ</h2><p style="font-size:12px;color:#8AA39B">Только для админов. Путь: Настройки → Админка → Модерация</p></div></div>
 <div id="adminList"></div>
-<div style="background:var(--card);border:1px solid var(--line);padding:14px;margin-top:14px">
-<b>Что может админ:</b><p style="font-size:12px;color:#8AA39B;margin-top:6px">Принять мод → в каталог + дать галочку моду<br>Отклонить → удалить<br>Дать / снять галочку моду — без удаления</p>
-</div>
 </div>
 
-<!-- ПОЛЬЗОВАТЕЛИ - ТОЛЬКО ДЛЯ tomatik_dev И АДМИНОВ -->
+<!-- ПОЛЬЗОВАТЕЛИ -->
 <div class="screen" id="screen-users">
-<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ПОЛЬЗОВАТЕЛИ</h2><p style="font-size:12px;color:#8AA39B">Назначить админа / дать галочку человеку</p></div></div>
+<div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ПОЛЬЗОВАТЕЛИ</h2><p style="font-size:12px;color:#8AA39B">Настройки → Админка → Пользователи</p></div></div>
 <div id="usersList"></div>
 </div>
 
@@ -234,10 +244,11 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 </main>
 </div>
 
+<!-- ВНИЗУ: ГЛАВНАЯ / + / НАСТРОЙКИ — ФИЛЬТРОВ ВНИЗУ БОЛЬШЕ НЕТ -->
 <nav class="bottom-nav"><div class="bottom-in">
 <button class="bn-btn active" id="bn-home" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v12a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21V12h6v9"/></svg>Главная</button>
 <button class="bn-plus" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-<button class="bn-btn" id="bn-filters" onclick="goScreen('filters')"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Фильтры</button>
+<button class="bn-btn" id="bn-settings" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51h.01a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Настройки</button>
 </div></nav>
 
 <div class="toast" id="toast"></div>
@@ -246,7 +257,6 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 const SUPABASE_URL = "https://ptaturvktkkhiyhdmoyi.supabase.co";
 const SUPABASE_KEY = "sb_publishable_AENPQw4S8-6qHc-wkz4kGQ_YKnWWTPP";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 let ours=[], pending=[], allUsers=[], curGame='all', curType='all', curSource='ours', currentList=[], picked=null, currentUser=null, currentProfile=null, authMode='login';
 
 function goScreen(name){
@@ -255,13 +265,26 @@ function goScreen(name){
   document.querySelectorAll('.bn-btn').forEach(b=>b.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   if(name==='home') document.getElementById('bn-home')?.classList.add('active');
-  if(name==='filters') document.getElementById('bn-filters')?.classList.add('active');
+  if(name==='settings') document.getElementById('bn-settings')?.classList.add('active');
   if(name==='admin') renderAdmin();
   if(name==='users') loadUsers();
+  if(name==='settings') updateSettingsScreen();
   if(name==='add' && !currentUser){ toast('Сначала войди!'); goScreen('auth'); return; }
   window.scrollTo(0,0);
 }
-function applyFilters(){ goScreen('home'); toast('Фильтры применены'); }
+function updateSettingsScreen(){
+  let profDiv = document.getElementById('settingsProfile');
+  let adminCard = document.getElementById('settingsAdminCard');
+  if(!currentUser){
+    profDiv.innerHTML = `<p style="font-size:13px;color:#8AA39B">Не вошёл — админка скрыта</p><button class="btn-teal" style="width:100%;margin-top:10px" onclick="goScreen('auth')">Войти / Зарегистрироваться</button>`;
+    adminCard.style.display='none';
+  }else{
+    let u = currentProfile?.username || currentUser.email.split('@')[0];
+    profDiv.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:16px">${u} ${currentProfile?.is_verified?'✓':''}</b><br><small style="color:#8AA39B">${currentProfile?.is_admin?'Администратор':'Пользователь'}</small></div><div>${currentProfile?.is_admin?'<span class="tag admin">ADMIN</span>':''} ${currentProfile?.is_verified?'<span class="tag ver">✓ VERIFIED</span>':''}</div></div><button class="btn-dark" style="width:100%;margin-top:10px" onclick="logout()">Выйти</button>`;
+    adminCard.style.display = currentProfile?.is_admin ? 'block' : 'none';
+  }
+  document.getElementById('pendingCountSettings').textContent = pending.length;
+}
 function setAuthTab(m){ authMode=m; document.getElementById('tabLogin').classList.toggle('on',m==='login'); document.getElementById('tabReg').classList.toggle('on',m==='register'); document.getElementById('authBtn').textContent = m==='login' ? 'Войти' : 'Зарегистрироваться'; }
 function setGame(g,el){curGame=g;document.querySelectorAll('#gameChips .chip').forEach(c=>c.classList.remove('on'));if(el)el.classList.add('on');render();}
 function setType(t,el){curType=t;document.querySelectorAll('#typeChips .chip').forEach(c=>c.classList.remove('on'));if(el)el.classList.add('on');render();}
@@ -276,8 +299,6 @@ function setSource(s,el){
 }
 function resetFilters(){curGame='all';curType='all';document.getElementById('loader').value='all';document.getElementById('sort').value='dl';document.getElementById('ver').value='all';document.getElementById('q').value='';document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));document.querySelectorAll('#gameChips .chip')[0].classList.add('on');document.querySelectorAll('#typeChips .chip')[0].classList.add('on');render();}
 function onSearch(){ if(curSource==='modrinth') loadModrinth(); else render(); }
-
-// ===== ВХОД ПО ЛОГИНУ =====
 async function doAuth(){
   let login = document.getElementById('authLogin').value.trim().toLowerCase().replace(/\s/g,'');
   let pass = document.getElementById('authPass').value;
@@ -287,26 +308,21 @@ async function doAuth(){
   msg.textContent='...';
   try{
     let res;
-    if(authMode==='login'){
-      res = await supabaseClient.auth.signInWithPassword({ email, password: pass });
-    }else{
-      res = await supabaseClient.auth.signUp({ email, password: pass });
-      // если Supabase требует подтверждение почты — выключаем его в Auth > Providers > Email > Confirm email OFF
-    }
+    if(authMode==='login'){ res = await supabaseClient.auth.signInWithPassword({ email, password: pass }); }
+    else{ res = await supabaseClient.auth.signUp({ email, password: pass }); }
     if(res.error) throw res.error;
     msg.textContent='';
     toast(authMode==='login' ? 'Вошёл как '+login : 'Зарегистрировался как '+login);
     await refreshUser();
-    goScreen('home');
+    goScreen('settings');
   }catch(e){ msg.textContent='Ошибка: '+e.message; }
 }
-async function logout(){ await supabaseClient.auth.signOut(); currentUser=null; currentProfile=null; updateMeBox(); toast('Вышел'); goScreen('auth'); }
+async function logout(){ await supabaseClient.auth.signOut(); currentUser=null; currentProfile=null; updateMeBox(); toast('Вышел'); goScreen('home'); }
 async function refreshUser(){
   let { data: { user } } = await supabaseClient.auth.getUser();
   currentUser = user;
   if(user){
     let { data: prof } = await supabaseClient.from('profiles').select('*').eq('id', user.id).single();
-    // если профиля нет — создаём, tomatik_dev сразу админ
     if(!prof){
       let username = user.email.split('@')[0];
       let isAdmin = username==='tomatik_dev';
@@ -316,7 +332,7 @@ async function refreshUser(){
     }
     currentProfile = prof;
   }else currentProfile=null;
-  updateMeBox();
+  updateMeBox(); updateSettingsScreen();
 }
 function updateMeBox(){
   let nameEl=document.getElementById('meName'), roleEl=document.getElementById('meRole'), tagsEl=document.getElementById('meTags'), logoutBtn=document.getElementById('logoutBtn');
@@ -329,8 +345,6 @@ function updateMeBox(){
   if(currentProfile?.is_admin){ document.getElementById('adminNav').style.display='flex'; document.getElementById('usersNav').style.display='flex'; }
   else { document.getElementById('adminNav').style.display='none'; document.getElementById('usersNav').style.display='none'; }
 }
-
-// ===== ЗАГРУЗКА ДАННЫХ =====
 async function loadFromSupabase(){
   document.getElementById('sbStatus').textContent='Загружаю...';
   let { data: approved, error: e1 } = await supabaseClient.from('mods').select('*').eq('status','approved').order('created_at',{ascending:false});
@@ -340,7 +354,9 @@ async function loadFromSupabase(){
   pending = (pend||[]).map(m=>({ sbId:m.id, name:m.name, desc:m.description||'', game:m.game, fileName:m.file_name, file_url:m.file_url, author:m.author }));
   document.getElementById('pendingCountPC').textContent = pending.length;
   document.getElementById('sbStatus').textContent = 'online • '+ours.length+' модов • '+pending.length+' на проверке';
+  document.getElementById('sbStatus2').textContent = 'online • '+ours.length+' модов • '+pending.length+' на проверке';
   if(curSource==='ours') render();
+  updateSettingsScreen();
 }
 async function loadModrinth(){
   let q=document.getElementById('q').value||'';
@@ -422,7 +438,8 @@ async function submitMod(){
     let { data: pub } = supabaseClient.storage.from('mods').getPublicUrl(filePath);
     document.getElementById('qstatus').textContent='Запись в базу...'; document.getElementById('qbar').style.width='70%';
     let author = currentProfile?.username || currentUser.email.split('@')[0];
-    let { error: dbErr } = await supabaseClient.from('mods').insert({ name, description:desc, game, type:'mod', loader:game==='rust'?'horizon':game==='java'?'fabric':'vanilla', version:game==='rust'?'26.3':game==='java'?'1.21':'bedrock', author, file_url:pub.publicUrl, file_name:picked.name, downloads:0, status:'pending', is_verified:false, author_verified: !!currentProfile?.is_verified });
+    // Без author_verified/is_verified в insert — чтобы не падало если колонок нет, галочку ставим потом в админке
+    let { error: dbErr } = await supabaseClient.from('mods').insert({ name, description:desc, game, type:'mod', loader:game==='rust'?'horizon':game==='java'?'fabric':'vanilla', version:game==='rust'?'26.3':game==='java'?'1.21':'bedrock', author, file_url:pub.publicUrl, file_name:picked.name, downloads:0, status:'pending' });
     if(dbErr) throw dbErr;
     document.getElementById('qstatus').textContent='Готово — ждёт проверки админом'; document.getElementById('qbar').style.width='100%';
     toast('Мод отправлен на проверку');
@@ -446,12 +463,12 @@ async function rejectPending(sbId){
 }
 async function toggleModVerify(sbId, val){
   if(!currentProfile?.is_admin){ toast('Только админ!'); return; }
-  await supabaseClient.from('mods').update({ is_verified: val }).eq('id', sbId);
+  // Пытаемся поставить галочку, если колонки нет — просто сообщим
+  let { error } = await supabaseClient.from('mods').update({ is_verified: val }).eq('id', sbId);
+  if(error){ toast('Добавь колонку is_verified в SQL: alter table mods add column is_verified boolean default false'); return; }
   toast(val ? 'Галочка моду выдана ✓' : 'Галочка с мода снята');
-  await loadFromSupabase();
-  goScreen('home');
+  await loadFromSupabase(); goScreen('home');
 }
-// ===== ПОЛЬЗОВАТЕЛИ =====
 async function loadUsers(){
   if(!currentProfile?.is_admin){ document.getElementById('usersList').innerHTML='<p>Только для админов</p>'; return; }
   let { data, error } = await supabaseClient.from('profiles').select('*').order('created_at',{ascending:false});
@@ -468,8 +485,6 @@ async function loadUsers(){
   </div>`).join('') || '<p>Нет пользователей</p>';
 }
 async function toggleAdmin(id, val){
-  if(currentProfile?.username!=='tomatik_dev' && !currentProfile?.is_admin){ toast('Только админ!'); return; }
-  // tomatik_dev нельзя снять
   let u = allUsers.find(x=>x.id===id);
   if(u?.username==='tomatik_dev' && !val){ toast('tomatik_dev нельзя снять — он главный'); return; }
   await supabaseClient.from('profiles').update({ is_admin: val }).eq('id', id);
@@ -484,13 +499,7 @@ async function toggleUserVerify(id, val){
 }
 function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3000)}
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='k'){e.preventDefault();document.getElementById('q').focus()}});
-
-// при старте
-(async()=>{
-  await refreshUser();
-  await loadFromSupabase();
-  // если не вошёл — показываем вход при первом заходе на Добавление, а каталог виден всем
-})();
+(async()=>{ await refreshUser(); await loadFromSupabase(); })();
 </script>
 </body>
-</html>
+  </html>
