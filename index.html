@@ -34,12 +34,9 @@ svg{display:block;flex-shrink:0}
 .search{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:14px 16px}
 .search svg{width:20px;height:20px;fill:#fff}
 .search input{flex:1;background:none;border:none;outline:none;color:#fff;font-family:'Press Start 2P';font-size:11px}
-.search input::placeholder{color:var(--muted)}
 .filter-row{display:flex;gap:10px;margin:14px 0}
 .filter-btn{flex:1;background:var(--card);border:1px solid var(--line);padding:13px 14px;display:flex;align-items:center;justify-content:space-between;font-family:'Press Start 2P';font-size:11px}
-.filter-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 .add-btn{flex:1;background:var(--teal);padding:13px 14px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Press Start 2P';font-size:11px;color:#fff;box-shadow:0 3px 0 #0F5A4E}
-.add-btn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{padding:8px 13px;background:#1A2422;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
 .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -56,15 +53,11 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 .card-body p{font-size:13px;color:var(--muted);line-height:1.5;margin:5px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
 .ver{color:#4ADE80;font-weight:700;display:flex;align-items:center;gap:4px}
-.ver svg{width:13px;height:13px;stroke:#4ADE80;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.card-actions{display:flex;gap:8px;margin-top:11px}
+.card-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
 .btn-dl{background:var(--teal);color:#fff;padding:8px 14px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
-.btn-dl svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn-ghost{background:#1A2422;border:1px solid var(--line);padding:8px 13px;font-weight:600;font-size:13px;color:#fff}
+.btn-danger{background:#C62828;color:#fff;padding:8px 13px;font-weight:700;font-size:13px}
 .empty{background:var(--card);border:1px dashed var(--line);padding:36px 20px;text-align:center;color:var(--muted);line-height:1.6}
-.empty svg{width:44px;height:44px;stroke:var(--muted);fill:none;stroke-width:1.5;margin:0 auto 10px}
-.empty b{color:#fff;font-size:15px}
-/* НИЖНЯЯ ПАНЕЛЬ - ТЕПЕРЬ ГЛАВНАЯ / + / НАСТРОЙКИ */
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#1A2422;border-top:1px solid var(--line);display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .bottom-in{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:8px}
 .bn-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;color:var(--muted);font-size:11px;font-weight:600}
@@ -99,7 +92,16 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 .status-dot{width:8px;height:8px;background:#4ADE80;box-shadow:0 0 6px #4ADE80;display:inline-block}
 .auth-box{max-width:420px;margin:20px auto;background:var(--card);border:1px solid var(--line);padding:22px}
 .tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;padding:10px;background:#1A2422;border:1px solid var(--line);font-weight:700}.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-@media(min-width:900px){.sidebar{display:flex}.main{padding:24px 28px 40px}.bottom-nav{display:none}.main{padding-bottom:40px}.list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card-img{width:132px}}
+.gallery{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gallery img{width:110px;height:110px;object-fit:cover;border:1px solid var(--line);cursor:pointer}
+.gallery .g-wrap{position:relative}
+.gallery .g-del{position:absolute;top:2px;right:2px;background:#C62828;color:#fff;font-size:11px;padding:2px 6px}
+.icon-preview{width:100%;height:180px;object-fit:cover;border:1px solid var(--line);background:#121A18;display:flex;align-items:center;justify-content:center;color:#8AA39B}
+.version-item{background:#121A18;border:1px solid var(--line);padding:10px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.modal-box{background:var(--card);width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:16px;border:1px solid var(--line)}
+@media(min-width:900px){.sidebar{display:flex}.main{padding:24px 28px 40px}.bottom-nav{display:none}.main{padding-bottom:40px}.list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card-img{width:132px}.modal{align-items:center}}
 @media(min-width:1200px){.list{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:899px){.pc-add{display:none}.main{padding:14px 14px 110px}.card-img{width:96px;min-height:96px}}
 </style>
@@ -118,8 +120,6 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 </aside>
 
 <main class="main">
-
-<!-- ВХОД -->
 <div class="screen" id="screen-auth">
 <div class="auth-box">
 <h2 class="pixel" style="font-size:14px">ВХОД / РЕГИСТРАЦИЯ</h2>
@@ -132,7 +132,6 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 </div>
 </div>
 
-<!-- ГЛАВНАЯ -->
 <div class="screen active" id="screen-home">
 <div class="topbar"><div><h1 class="pixel" style="font-size:14px">MODSCODES</h1><p>Каталог модов • Supabase</p></div><button class="pc-add" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить мод</button></div>
 <label class="search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="q" placeholder="ПОИСК..." oninput="onSearch()"></label>
@@ -142,100 +141,49 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 <div id="queue" class="queue"><b>На проверке: <span id="qname">—</span></b><div id="qstatus">Загрузка...</div><div class="bar"><i id="qbar"></i></div></div>
 </div>
 
-<!-- НАСТРОЙКИ - ГЛАВНЫЙ ЭКРАН ВМЕСТО ФИЛЬТРОВ -->
 <div class="screen" id="screen-settings">
 <div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">НАСТРОЙКИ</h2><p style="font-size:12px;color:#8AA39B">Тут всё — профиль, фильтры, админка</p></div></div>
-
-<!-- ПРОФИЛЬ -->
-<div class="settings-card">
-<h3>👤 ПРОФИЛЬ</h3>
-<div id="settingsProfile">
-<p style="font-size:13px;color:#8AA39B">Не вошёл</p>
-<button class="btn-teal" style="width:100%;margin-top:10px" onclick="goScreen('auth')">Войти / Зарегистрироваться</button>
-</div>
-</div>
-
-<!-- АДМИНКА - ТОЛЬКО ДЛЯ АДМИНОВ, ВИДНО ТОЛЬКО ЕСЛИ ТЫ АДМИН -->
-<div class="settings-card" id="settingsAdminCard" style="display:none;border-color:#C62828">
-<h3 style="color:#FF8A80">🛡 АДМИНКА — только для админов</h3>
-<p style="font-size:12px;color:#8AA39B">Ты — tomatik_dev / админ. Тут проверка модов и управление людьми.</p>
-<div class="settings-row" onclick="goScreen('admin')"><div><b>Модерация модов</b><br><small>На проверке: <span id="pendingCountSettings">0</span> • Принять / Отклонить</small></div><span class="go">›</span></div>
-<div class="settings-row" onclick="goScreen('users')"><div><b>Пользователи</b><br><small>Сделать админом / Снять админа • Дать галочку ✓ / Снять</small></div><span class="go">›</span></div>
-<div class="settings-row" onclick="goScreen('admin')"><div><b>Галочки модам</b><br><small>Дать / снять галочку моду на его странице</small></div><span class="go">›</span></div>
-</div>
-
-<!-- ФИЛЬТРЫ ВНУТРИ НАСТРОЕК -->
-<div class="settings-card">
-<h3>🔎 ФИЛЬТРЫ</h3>
-<div style="margin-bottom:14px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ИСТОЧНИК</label><div class="chips" id="segSource" style="margin-top:8px">
-<button class="chip on" onclick="setSource('ours',this)">Наш каталог</button>
-<button class="chip" onclick="setSource('modrinth',this)">Modrinth API</button>
-<button class="chip" onclick="setSource('horizon',this)">Horizon</button>
-</div></div>
-<div style="margin-bottom:14px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ИГРА</label><div class="chips" id="gameChips" style="margin-top:8px">
-<button class="chip on" onclick="setGame('all',this)">Все</button>
-<button class="chip" onclick="setGame('java',this)">Java</button>
-<button class="chip" onclick="setGame('bedrock',this)">Bedrock</button>
-<button class="chip" onclick="setGame('rust',this)">Rust 26.3</button>
-</div></div>
-<div style="margin-bottom:14px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ТИП</label><div class="chips" id="typeChips" style="margin-top:8px">
-<button class="chip on" onclick="setType('all',this)">Все типы</button>
-<button class="chip" onclick="setType('mod',this)">Моды</button>
-<button class="chip" onclick="setType('shader',this)">Шейдеры</button>
-<button class="chip" onclick="setType('resourcepack',this)">Ресурспаки</button>
-<button class="chip" onclick="setType('modpack',this)">Модпаки</button>
-</div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-<div><label style="font-size:11px;color:#8AA39B;font-weight:700">Загрузчик</label><select id="loader" onchange="render()"><option value="all">Любой</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option><option value="horizon">Horizon</option></select></div>
-<div><label style="font-size:11px;color:#8AA39B;font-weight:700">Сортировка</label><select id="sort" onchange="render()"><option value="dl">По скачиваниям</option><option value="new">Новые</option><option value="name">По имени</option></select></div>
-</div>
+<div class="settings-card"><h3>👤 ПРОФИЛЬ</h3><div id="settingsProfile"><p style="font-size:13px;color:#8AA39B">Не вошёл</p><button class="btn-teal" style="width:100%;margin-top:10px" onclick="goScreen('auth')">Войти / Зарегистрироваться</button></div></div>
+<div class="settings-card" id="settingsAdminCard" style="display:none;border-color:#C62828"><h3 style="color:#FF8A80">🛡 АДМИНКА — только для админов</h3><p style="font-size:12px;color:#8AA39B">Ты — tomatik_dev / админ.</p><div class="settings-row" onclick="goScreen('admin')"><div><b>Модерация модов</b><br><small>На проверке: <span id="pendingCountSettings">0</span> • Принять / Отклонить</small></div><span class="go">›</span></div><div class="settings-row" onclick="goScreen('users')"><div><b>Пользователи</b><br><small>Сделать админом / Снять админа • Дать галочку ✓ / Снять</small></div><span class="go">›</span></div></div>
+<div class="settings-card"><h3>🔎 ФИЛЬТРЫ</h3>
+<div style="margin-bottom:14px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ИСТОЧНИК</label><div class="chips" id="segSource" style="margin-top:8px"><button class="chip on" onclick="setSource('ours',this)">Наш каталог</button><button class="chip" onclick="setSource('modrinth',this)">Modrinth API</button><button class="chip" onclick="setSource('horizon',this)">Horizon</button></div></div>
+<div style="margin-bottom:14px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ИГРА</label><div class="chips" id="gameChips" style="margin-top:8px"><button class="chip on" onclick="setGame('all',this)">Все</button><button class="chip" onclick="setGame('java',this)">Java</button><button class="chip" onclick="setGame('bedrock',this)">Bedrock</button><button class="chip" onclick="setGame('rust',this)">Rust 26.3</button></div></div>
+<div style="margin-bottom:14px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ТИП</label><div class="chips" id="typeChips" style="margin-top:8px"><button class="chip on" onclick="setType('all',this)">Все типы</button><button class="chip" onclick="setType('mod',this)">Моды</button><button class="chip" onclick="setType('shader',this)">Шейдеры</button><button class="chip" onclick="setType('resourcepack',this)">Ресурспаки</button><button class="chip" onclick="setType('modpack',this)">Модпаки</button></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label style="font-size:11px;color:#8AA39B;font-weight:700">Загрузчик</label><select id="loader" onchange="render()"><option value="all">Любой</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option><option value="horizon">Horizon</option></select></div><div><label style="font-size:11px;color:#8AA39B;font-weight:700">Сортировка</label><select id="sort" onchange="render()"><option value="dl">По скачиваниям</option><option value="new">Новые</option><option value="name">По имени</option></select></div></div>
 <div style="margin-top:12px"><label style="font-size:11px;color:#8AA39B;font-weight:700">Версия</label><select id="ver" onchange="render()"><option value="all">Все</option><option value="26.3">26.3</option><option value="1.21">1.21</option><option value="bedrock">Bedrock</option></select></div>
 <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><span id="count" style="font-size:12px;color:#8AA39B">—</span><button style="font-size:12px;color:#fff;text-decoration:underline" onclick="resetFilters()">Сбросить</button></div>
-<div class="row"><button class="btn-dark" onclick="goScreen('home')">Отмена</button><button class="btn-teal" onclick="goScreen('home');toast('Фильтры применены')">ПРИМЕНИТЬ →</button></div>
+<div class="row"><button class="btn-dark" onclick="goScreen('home')">Отмена</button><button class="btn-teal" onclick="goScreen('home');toast('Фильтры применены')">ПРИМЕНИТЬ →</button></div></div>
+<div class="settings-card"><h3>ℹ️ О ПРОЕКТЕ</h3><p style="font-size:12px;color:#8AA39B;line-height:1.6">modscodes • Supabase<br>Rust 26.3 — только .hmod<br><span id="sbStatus2">Подключаю...</span></p><button class="btn-dark" style="width:100%;margin-top:10px" onclick="logout()">Выйти</button></div>
 </div>
 
-<!-- О ПРОЕКТЕ -->
-<div class="settings-card">
-<h3>ℹ️ О ПРОЕКТЕ</h3>
-<p style="font-size:12px;color:#8AA39B;line-height:1.6">modscodes • Supabase<br>Rust 26.3 — только .hmod<br>Java — .jar / .mrpack<br>Bedrock — .mcaddon<br><span id="sbStatus2">Подключаю...</span></p>
-<button class="btn-dark" style="width:100%;margin-top:10px" id="logoutBtn2" onclick="logout()">Выйти из аккаунта</button>
-</div>
+<div class="screen" id="screen-filters"><div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ФИЛЬТРЫ</h2></div></div><button class="btn-teal" style="width:100%" onclick="goScreen('settings')">Открыть Настройки → Фильтры</button></div>
 
-</div>
-
-<!-- ФИЛЬТРЫ - ОСТАВИЛ КАК ОТДЕЛЬНЫЙ, НО ТЕПЕРЬ НЕ НУЖЕН, ОТКРЫВАЕТСЯ ЧЕРЕЗ НАСТРОЙКИ -->
-<div class="screen" id="screen-filters">
-<div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ФИЛЬТРЫ</h2><p style="font-size:12px;color:#8AA39B">Теперь фильтры живут в Настройках</p></div></div>
-<button class="btn-teal" style="width:100%" onclick="goScreen('settings')">Открыть Настройки → Фильтры</button>
-</div>
-
-<!-- ДОБАВИТЬ -->
+<!-- ДОБАВИТЬ - ТЕПЕРЬ С ИКОНКОЙ И КАРТИНКАМИ -->
 <div class="screen" id="screen-add">
-<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ЗАГРУЗИТЬ МОД</h2><p style="font-size:12px;color:#8AA39B">Нужен вход. Без входа не загрузить.</p></div></div>
+<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ЗАГРУЗИТЬ МОД</h2><p style="font-size:12px;color:#8AA39B">Файл + Иконка + Картинки в описание</p></div></div>
 <div style="background:var(--card);border:1px solid var(--line);padding:16px">
-<div class="drop" id="drop" onclick="document.getElementById('file').click()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b>Перетащи файл сюда</b><p style="font-size:12px;color:#8AA39B;margin-top:6px">.jar / .mrpack / .mcaddon / .mcpack / .hmod / .hshader / .zip<br>Rust: только .hmod для 26.3</p><p id="pickedFile" style="font-size:12px;color:#22A08C;margin-top:8px"></p></div>
+<label style="font-size:11px;color:#8AA39B;font-weight:700">ИКОНКА МОДА (будет в каталоге)</label>
+<div class="drop" id="iconDrop" onclick="document.getElementById('iconFile').click()"><div id="iconPreviewText">🖼️ Нажми — выбрать иконку<br><small style="color:#8AA39B">PNG / JPG, лучше квадрат 512x512</small></div><img id="iconPreviewImg" style="display:none;width:100%;height:180px;object-fit:cover"></div>
+<input type="file" id="iconFile" accept="image/*" hidden onchange="onIconFile(this.files[0])">
+<div class="drop" id="drop" onclick="document.getElementById('file').click()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b>Перетащи файл мода сюда</b><p style="font-size:12px;color:#8AA39B;margin-top:6px">.jar / .mrpack / .mcaddon / .mcpack / .hmod / .hshader / .zip</p><p id="pickedFile" style="font-size:12px;color:#22A08C;margin-top:8px"></p></div>
 <input type="file" id="file" hidden onchange="onFile(this.files[0])">
 <input class="inp" id="mname" placeholder="Название мода">
 <input class="inp" id="mdesc" placeholder="Описание">
+<input class="inp" id="mversion" placeholder="Версия — например 1.0.0" value="1.0.0">
 <select class="inp" id="mgame"><option value="rust">Rust / Horizon — 26.3 (.hmod)</option><option value="java">Java (.jar)</option><option value="bedrock">Bedrock (.mcaddon)</option></select>
-<div class="moder"><b>Проверка:</b><br>Файл → Supabase Storage → запись в таблицу mods со статусом pending → проверяешь ты или админ → Принять → в каталоге.</div>
+<label style="font-size:11px;color:#8AA39B;font-weight:700;display:block;margin-top:14px">КАРТИНКИ В ОПИСАНИЕ (скриншоты, до 5 шт)</label>
+<div class="drop" onclick="document.getElementById('galleryFiles').click()">📷 Нажми — добавить скриншоты в описание</div>
+<input type="file" id="galleryFiles" accept="image/*" multiple hidden onchange="onGalleryFiles(this.files)">
+<div class="gallery" id="galleryPreview"></div>
+<div class="moder"><b>Проверка:</b><br>Файл → Storage → запись pending → админ проверяет → в каталоге.</div>
 <div class="row"><button class="btn-dark" onclick="goScreen('home')">Отмена</button><button class="btn-teal" id="uploadBtn" onclick="submitMod()">Отправить на проверку</button></div>
 </div>
 </div>
 
-<!-- АДМИНКА - МОДЫ -->
-<div class="screen" id="screen-admin">
-<div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">АДМИНКА — МОДЫ</h2><p style="font-size:12px;color:#8AA39B">Только для админов. Путь: Настройки → Админка → Модерация</p></div></div>
-<div id="adminList"></div>
-</div>
+<div class="screen" id="screen-admin"><div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">АДМИНКА — МОДЫ</h2><p style="font-size:12px;color:#8AA39B">Настройки → Админка → Модерация</p></div></div><div id="adminList"></div></div>
+<div class="screen" id="screen-users"><div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ПОЛЬЗОВАТЕЛИ</h2></div></div><div id="usersList"></div></div>
 
-<!-- ПОЛЬЗОВАТЕЛИ -->
-<div class="screen" id="screen-users">
-<div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ПОЛЬЗОВАТЕЛИ</h2><p style="font-size:12px;color:#8AA39B">Настройки → Админка → Пользователи</p></div></div>
-<div id="usersList"></div>
-</div>
-
-<!-- СТРАНИЦА МОДА -->
+<!-- СТРАНИЦА МОДА - С УДАЛЕНИЕМ, ОБНОВОЙ, ВЕРСИЯМИ, КАРТИНКАМИ -->
 <div class="screen" id="screen-mod">
 <div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">МОД</h2></div></div>
 <div id="modSheet" style="background:var(--card);border:1px solid var(--line);padding:16px"></div>
@@ -244,12 +192,38 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 </main>
 </div>
 
-<!-- ВНИЗУ: ГЛАВНАЯ / + / НАСТРОЙКИ — ФИЛЬТРОВ ВНИЗУ БОЛЬШЕ НЕТ -->
 <nav class="bottom-nav"><div class="bottom-in">
 <button class="bn-btn active" id="bn-home" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v12a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21V12h6v9"/></svg>Главная</button>
 <button class="bn-plus" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 <button class="bn-btn" id="bn-settings" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51h.01a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Настройки</button>
 </div></nav>
+
+<!-- МОДАЛКА РЕДАКТИРОВАНИЯ -->
+<div class="modal" id="editModal"><div class="modal-box">
+<h3 class="pixel" style="font-size:12px">РЕДАКТИРОВАТЬ МОД</h3>
+<input class="inp" id="editName" placeholder="Название">
+<input class="inp" id="editDesc" placeholder="Описание">
+<input class="inp" id="editVersion" placeholder="Версия">
+<label style="font-size:11px;color:#8AA39B;display:block;margin-top:12px">Сменить иконку</label>
+<div class="drop" onclick="document.getElementById('editIconFile').click()">🖼️ Нажми — новая иконка</div>
+<input type="file" id="editIconFile" accept="image/*" hidden onchange="onEditIcon(this.files[0])">
+<div id="editIconPreview" style="font-size:12px;color:#22A08C"></div>
+<label style="font-size:11px;color:#8AA39B;display:block;margin-top:12px">Добавить картинки в описание</label>
+<div class="drop" onclick="document.getElementById('editGalleryFile').click()">📷 Добавить скриншоты</div>
+<input type="file" id="editGalleryFile" accept="image/*" multiple hidden onchange="onEditGallery(this.files)">
+<div class="row"><button class="btn-dark" onclick="closeEdit()">Отмена</button><button class="btn-teal" onclick="saveEdit()">Сохранить</button></div>
+</div></div>
+
+<!-- МОДАЛКА НОВОЙ ВЕРСИИ -->
+<div class="modal" id="versionModal"><div class="modal-box">
+<h3 class="pixel" style="font-size:12px">НОВАЯ ВЕРСИЯ</h3>
+<p style="font-size:12px;color:#8AA39B;margin-top:6px">Загрузи новый файл — старая версия останется, люди смогут скачать любую.</p>
+<input class="inp" id="newVersionName" placeholder="Версия — например 1.1.0">
+<input class="inp" id="newVersionChangelog" placeholder="Что нового?">
+<div class="drop" onclick="document.getElementById('versionFile').click()"><b id="versionFileName">📦 Нажми — файл новой версии</b></div>
+<input type="file" id="versionFile" hidden onchange="onVersionFile(this.files[0])">
+<div class="row"><button class="btn-dark" onclick="closeVersionModal()">Отмена</button><button class="btn-teal" onclick="saveVersion()">Загрузить версию</button></div>
+</div></div>
 
 <div class="toast" id="toast"></div>
 
@@ -257,13 +231,12 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 const SUPABASE_URL = "https://ptaturvktkkhiyhdmoyi.supabase.co";
 const SUPABASE_KEY = "sb_publishable_AENPQw4S8-6qHc-wkz4kGQ_YKnWWTPP";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let ours=[], pending=[], allUsers=[], curGame='all', curType='all', curSource='ours', currentList=[], picked=null, currentUser=null, currentProfile=null, authMode='login';
+let ours=[], pending=[], allUsers=[], curGame='all', curType='all', curSource='ours', currentList=[], picked=null, pickedIcon=null, pickedGallery=[], currentUser=null, currentProfile=null, authMode='login', currentMod=null, currentVersions=[], editIconFile=null, editGalleryFiles=[], versionFile=null, editingModId=null;
 
 function goScreen(name){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('screen-'+name).classList.add('active');
   document.querySelectorAll('.bn-btn').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   if(name==='home') document.getElementById('bn-home')?.classList.add('active');
   if(name==='settings') document.getElementById('bn-settings')?.classList.add('active');
   if(name==='admin') renderAdmin();
@@ -275,10 +248,8 @@ function goScreen(name){
 function updateSettingsScreen(){
   let profDiv = document.getElementById('settingsProfile');
   let adminCard = document.getElementById('settingsAdminCard');
-  if(!currentUser){
-    profDiv.innerHTML = `<p style="font-size:13px;color:#8AA39B">Не вошёл — админка скрыта</p><button class="btn-teal" style="width:100%;margin-top:10px" onclick="goScreen('auth')">Войти / Зарегистрироваться</button>`;
-    adminCard.style.display='none';
-  }else{
+  if(!currentUser){ profDiv.innerHTML = `<p style="font-size:13px;color:#8AA39B">Не вошёл — админка скрыта</p><button class="btn-teal" style="width:100%;margin-top:10px" onclick="goScreen('auth')">Войти / Зарегистрироваться</button>`; adminCard.style.display='none'; }
+  else{
     let u = currentProfile?.username || currentUser.email.split('@')[0];
     profDiv.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:16px">${u} ${currentProfile?.is_verified?'✓':''}</b><br><small style="color:#8AA39B">${currentProfile?.is_admin?'Администратор':'Пользователь'}</small></div><div>${currentProfile?.is_admin?'<span class="tag admin">ADMIN</span>':''} ${currentProfile?.is_verified?'<span class="tag ver">✓ VERIFIED</span>':''}</div></div><button class="btn-dark" style="width:100%;margin-top:10px" onclick="logout()">Выйти</button>`;
     adminCard.style.display = currentProfile?.is_admin ? 'block' : 'none';
@@ -288,15 +259,7 @@ function updateSettingsScreen(){
 function setAuthTab(m){ authMode=m; document.getElementById('tabLogin').classList.toggle('on',m==='login'); document.getElementById('tabReg').classList.toggle('on',m==='register'); document.getElementById('authBtn').textContent = m==='login' ? 'Войти' : 'Зарегистрироваться'; }
 function setGame(g,el){curGame=g;document.querySelectorAll('#gameChips .chip').forEach(c=>c.classList.remove('on'));if(el)el.classList.add('on');render();}
 function setType(t,el){curType=t;document.querySelectorAll('#typeChips .chip').forEach(c=>c.classList.remove('on'));if(el)el.classList.add('on');render();}
-function setSource(s,el){
-  curSource=s;
-  document.querySelectorAll('#segSource .chip').forEach(c=>c.classList.remove('on'));
-  if(el) el.classList.add('on');
-  if(s==='ours') document.getElementById('hint').textContent='Наш каталог — Supabase, только approved';
-  if(s==='modrinth') document.getElementById('hint').textContent='Источник: Modrinth API';
-  if(s==='horizon') document.getElementById('hint').textContent='Источник: Horizon';
-  if(s==='modrinth') loadModrinth(); else if(s==='horizon') loadHorizon(); else render();
-}
+function setSource(s,el){ curSource=s; document.querySelectorAll('#segSource .chip').forEach(c=>c.classList.remove('on')); if(el) el.classList.add('on'); if(s==='ours') document.getElementById('hint').textContent='Наш каталог — Supabase, только approved'; if(s==='modrinth') document.getElementById('hint').textContent='Источник: Modrinth API'; if(s==='horizon') document.getElementById('hint').textContent='Источник: Horizon'; if(s==='modrinth') loadModrinth(); else if(s==='horizon') loadHorizon(); else render(); }
 function resetFilters(){curGame='all';curType='all';document.getElementById('loader').value='all';document.getElementById('sort').value='dl';document.getElementById('ver').value='all';document.getElementById('q').value='';document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));document.querySelectorAll('#gameChips .chip')[0].classList.add('on');document.querySelectorAll('#typeChips .chip')[0].classList.add('on');render();}
 function onSearch(){ if(curSource==='modrinth') loadModrinth(); else render(); }
 async function doAuth(){
@@ -304,86 +267,44 @@ async function doAuth(){
   let pass = document.getElementById('authPass').value;
   let msg = document.getElementById('authMsg');
   if(!login || pass.length < 6){ msg.textContent='Логин без пробелов, пароль минимум 6 символов'; return; }
-  let email = login + '@modscodes.local';
-  msg.textContent='...';
-  try{
-    let res;
-    if(authMode==='login'){ res = await supabaseClient.auth.signInWithPassword({ email, password: pass }); }
-    else{ res = await supabaseClient.auth.signUp({ email, password: pass }); }
-    if(res.error) throw res.error;
-    msg.textContent='';
-    toast(authMode==='login' ? 'Вошёл как '+login : 'Зарегистрировался как '+login);
-    await refreshUser();
-    goScreen('settings');
-  }catch(e){ msg.textContent='Ошибка: '+e.message; }
+  let email = login + '@modscodes.local'; msg.textContent='...';
+  try{ let res; if(authMode==='login'){ res = await supabaseClient.auth.signInWithPassword({ email, password: pass }); } else{ res = await supabaseClient.auth.signUp({ email, password: pass }); } if(res.error) throw res.error; msg.textContent=''; toast('Вошёл как '+login); await refreshUser(); goScreen('settings'); }catch(e){ msg.textContent='Ошибка: '+e.message; }
 }
 async function logout(){ await supabaseClient.auth.signOut(); currentUser=null; currentProfile=null; updateMeBox(); toast('Вышел'); goScreen('home'); }
 async function refreshUser(){
-  let { data: { user } } = await supabaseClient.auth.getUser();
-  currentUser = user;
-  if(user){
-    let { data: prof } = await supabaseClient.from('profiles').select('*').eq('id', user.id).single();
-    if(!prof){
-      let username = user.email.split('@')[0];
-      let isAdmin = username==='tomatik_dev';
-      await supabaseClient.from('profiles').insert({ id:user.id, username, is_admin:isAdmin, is_verified:isAdmin });
-      let r = await supabaseClient.from('profiles').select('*').eq('id', user.id).single();
-      prof = r.data;
-    }
-    currentProfile = prof;
-  }else currentProfile=null;
+  let { data: { user } } = await supabaseClient.auth.getUser(); currentUser = user;
+  if(user){ let { data: prof } = await supabaseClient.from('profiles').select('*').eq('id', user.id).single(); if(!prof){ let username = user.email.split('@')[0]; let isAdmin = username==='tomatik_dev'; await supabaseClient.from('profiles').insert({ id:user.id, username, is_admin:isAdmin, is_verified:isAdmin }); let r = await supabaseClient.from('profiles').select('*').eq('id', user.id).single(); prof = r.data; } currentProfile = prof; } else currentProfile=null;
   updateMeBox(); updateSettingsScreen();
 }
 function updateMeBox(){
   let nameEl=document.getElementById('meName'), roleEl=document.getElementById('meRole'), tagsEl=document.getElementById('meTags'), logoutBtn=document.getElementById('logoutBtn');
   if(!currentUser){ nameEl.textContent='Гость'; roleEl.textContent='Не вошёл'; tagsEl.innerHTML=''; logoutBtn.style.display='none'; document.getElementById('adminNav').style.display='none'; document.getElementById('usersNav').style.display='none'; return; }
-  let u = currentProfile?.username || currentUser.email.split('@')[0];
-  nameEl.textContent = u;
-  roleEl.textContent = currentProfile?.is_admin ? 'Администратор' : 'Пользователь';
-  tagsEl.innerHTML = (currentProfile?.is_admin?'<span class="tag admin">ADMIN</span>':'') + (currentProfile?.is_verified?'<span class="tag ver">✓ VERIFIED</span>':'');
-  logoutBtn.style.display='block';
-  if(currentProfile?.is_admin){ document.getElementById('adminNav').style.display='flex'; document.getElementById('usersNav').style.display='flex'; }
-  else { document.getElementById('adminNav').style.display='none'; document.getElementById('usersNav').style.display='none'; }
+  let u = currentProfile?.username || currentUser.email.split('@')[0]; nameEl.textContent = u; roleEl.textContent = currentProfile?.is_admin ? 'Администратор' : 'Пользователь'; tagsEl.innerHTML = (currentProfile?.is_admin?'<span class="tag admin">ADMIN</span>':'') + (currentProfile?.is_verified?'<span class="tag ver">✓ VERIFIED</span>':''); logoutBtn.style.display='block';
+  if(currentProfile?.is_admin){ document.getElementById('adminNav').style.display='flex'; document.getElementById('usersNav').style.display='flex'; } else { document.getElementById('adminNav').style.display='none'; document.getElementById('usersNav').style.display='none'; }
 }
 async function loadFromSupabase(){
   document.getElementById('sbStatus').textContent='Загружаю...';
   let { data: approved, error: e1 } = await supabaseClient.from('mods').select('*').eq('status','approved').order('created_at',{ascending:false});
   if(e1){ document.getElementById('sbStatus').textContent='Ошибка: '+e1.message; return; }
-  ours = (approved||[]).map(m=>({ id:'sb-'+m.id, sbId:m.id, name:m.name, desc:m.description||'', game:m.game, type:m.type||'mod', loader:m.loader||'', ver:m.version||'', author:m.author||'@you', dl:m.downloads||0, file_url:m.file_url, file_name:m.file_name, full:m.description||'', verified:m.is_verified||false, author_verified:m.author_verified||false }));
+  ours = (approved||[]).map(m=>({ id:'sb-'+m.id, sbId:m.id, name:m.name, desc:m.description||'', game:m.game, type:m.type||'mod', loader:m.loader||'', ver:m.version||'', author:m.author||'@you', author_id:m.owner_id, dl:m.downloads||0, file_url:m.file_url, file_name:m.file_name, full:m.description||'', verified:m.is_verified||false, icon_url:m.icon_url||'', gallery:m.gallery||[] }));
   let { data: pend } = await supabaseClient.from('mods').select('*').eq('status','pending').order('created_at',{ascending:false});
   pending = (pend||[]).map(m=>({ sbId:m.id, name:m.name, desc:m.description||'', game:m.game, fileName:m.file_name, file_url:m.file_url, author:m.author }));
   document.getElementById('pendingCountPC').textContent = pending.length;
   document.getElementById('sbStatus').textContent = 'online • '+ours.length+' модов • '+pending.length+' на проверке';
   document.getElementById('sbStatus2').textContent = 'online • '+ours.length+' модов • '+pending.length+' на проверке';
-  if(curSource==='ours') render();
-  updateSettingsScreen();
+  if(curSource==='ours') render(); updateSettingsScreen();
 }
-async function loadModrinth(){
-  let q=document.getElementById('q').value||'';
-  try{
-    let r=await fetch(`https://api.modrinth.com/v2/search?query=${encodeURIComponent(q)}&limit=18`);
-    let j=await r.json();
-    let list=j.hits.map(h=>({id:'mr-'+h.project_id,name:h.title,desc:h.description,game:'java',type:h.project_type||'mod',loader:'fabric',dl:h.downloads,ver:'Modrinth',author:h.author,verified:true,url:'https://modrinth.com/mod/'+h.slug,full:h.description,img:h.icon_url||''}));
-    currentList=list; renderList(list,'Modrinth API — '+list.length+' найдено');
-  }catch(e){toast('Modrinth не отвечает');}
-}
+async function loadModrinth(){ let q=document.getElementById('q').value||''; try{ let r=await fetch(`https://api.modrinth.com/v2/search?query=${encodeURIComponent(q)}&limit=18`); let j=await r.json(); let list=j.hits.map(h=>({id:'mr-'+h.project_id,name:h.title,desc:h.description,game:'java',type:h.project_type||'mod',loader:'fabric',dl:h.downloads,ver:'Modrinth',author:h.author,verified:true,url:'https://modrinth.com/mod/'+h.slug,full:h.description,img:h.icon_url||''})); currentList=list; renderList(list,'Modrinth API — '+list.length+' найдено'); }catch(e){toast('Modrinth не отвечает');} }
 function loadHorizon(){ document.getElementById('grid').innerHTML=`<div class="empty"><b>Реестр Horizon</b><p>Полный список — на playhorizon.dev/mods</p><button class="btn-teal" style="padding:10px 16px;margin-top:10px" onclick="window.open('https://playhorizon.dev/mods','_blank')">Открыть playhorizon.dev</button></div>`; }
 function render(){
-  let q=document.getElementById('q').value.toLowerCase();
-  let loader=document.getElementById('loader').value;
-  let sort=document.getElementById('sort').value;
-  let ver=document.getElementById('ver').value;
+  let q=document.getElementById('q').value.toLowerCase(); let loader=document.getElementById('loader').value; let sort=document.getElementById('sort').value; let ver=document.getElementById('ver').value;
   let list=ours.filter(m=>(curGame==='all'||m.game===curGame)&&(curType==='all'||m.type===curType)&&(loader==='all'||m.loader===loader)&&(ver==='all'||m.ver===ver)&&(m.name+m.desc).toLowerCase().includes(q));
-  if(sort==='dl')list.sort((a,b)=>b.dl-a.dl);
-  if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
-  currentList=list;
-  if(list.length===0){
-    document.getElementById('grid').innerHTML=`<div class="empty"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b>Каталог пуст</b><p>Войди и нажми <b>Добавить</b> — загрузи первый мод.</p><button class="btn-teal" style="padding:11px 18px;margin-top:8px" onclick="goScreen('add')">Добавить мод</button></div>`;
-    return;
-  }
+  if(sort==='dl')list.sort((a,b)=>b.dl-a.dl); if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name)); currentList=list;
+  if(list.length===0){ document.getElementById('grid').innerHTML=`<div class="empty"><b>Каталог пуст</b><p>Войди и нажми <b>Добавить</b> — загрузи первый мод.</p><button class="btn-teal" style="padding:11px 18px;margin-top:8px" onclick="goScreen('add')">Добавить мод</button></div>`; return; }
   renderList(list, list.length+' модов • Supabase');
 }
 function getIcon(m){
+  if(m.icon_url) return `<img src="${m.icon_url}" alt="">`;
   if(m.img) return `<img src="${m.img}" alt="">`;
   if(m.game==='rust') return `<div class="ph" style="background:#5B21B6;width:100%;height:100%;display:flex;align-items:center;justify-content:center">RUST</div>`;
   if(m.game==='java') return `<div class="ph" style="background:#1E3A1E;width:100%;height:100%;display:flex;align-items:center;justify-content:center">JAVA</div>`;
@@ -394,35 +315,69 @@ function renderList(list,msg){
   document.getElementById('grid').innerHTML=list.map(m=>`
   <article class="card" onclick="openMod('${m.id}')">
   <div class="card-img">${getIcon(m)}<span class="badge">${m.game.toUpperCase()} • ${m.type}</span></div>
-  <div class="card-body"><h3>${m.name} ${m.verified?'✓':''} ${m.author_verified?'• автор ✓':''}</h3><p>${m.desc}</p>
-  <div class="meta"><span>⬇ <b>${m.dl||0}</b></span><span>${m.ver}</span><span>${m.author}</span>${m.verified?'<span class="ver"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Проверено</span>':''}</div>
-  <div class="card-actions"><button class="btn-dl" onclick="event.stopPropagation();downloadMod('${m.id}')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Скачать</button><button class="btn-ghost" onclick="event.stopPropagation();openMod('${m.id}')">Описание</button></div>
+  <div class="card-body"><h3>${m.name} ${m.verified?'✓':''}</h3><p>${m.desc}</p>
+  <div class="meta"><span>⬇ <b>${m.dl||0}</b></span><span>${m.ver}</span><span>${m.author}</span>${m.verified?'<span class="ver">Проверено</span>':''}</div>
+  <div class="card-actions"><button class="btn-dl" onclick="event.stopPropagation();downloadMod('${m.id}')">Скачать</button><button class="btn-ghost" onclick="event.stopPropagation();openMod('${m.id}')">Описание</button></div>
   </div></article>`).join('');
 }
-function openMod(id){
+// ===== СТРАНИЦА МОДА - ГЛАВНОЕ =====
+async function openMod(id){
   let m=currentList.find(x=>x.id==id)||ours.find(x=>x.id==id); if(!m) return;
+  currentMod=m;
+  // Загрузить версии
+  let { data: vers } = await supabaseClient.from('mod_versions').select('*').eq('mod_id', m.sbId).order('created_at',{ascending:false});
+  currentVersions = vers||[];
+  let canEdit = currentUser && (currentProfile?.is_admin || currentMod.author_id===currentUser.id || currentMod.author===(currentProfile?.username||''));
+  let galleryHtml = (m.gallery||[]).length ? `<h4 style="margin-top:14px">📷 Скриншоты</h4><div class="gallery">${m.gallery.map((url,i)=>`<div class="g-wrap"><img src="${url}" onclick="window.open('${url}','_blank')">${canEdit?`<button class="g-del" onclick="deleteGalleryImage(${i})">✕</button>`:''}</div>`).join('')}</div>` : '';
+  let versionsHtml = `
+  <div style="background:#121A18;border:1px solid var(--line);padding:12px;margin-top:14px">
+  <h4>📦 Версии — ${currentVersions.length+1} шт</h4>
+  <div class="version-item"><div><b>${m.ver} — основная</b><br><small style="color:#8AA39B">${m.file_name||'Файл'}</small></div><button class="btn-teal" style="padding:8px 12px" onclick="downloadMod('${m.id}')">Скачать</button></div>
+  ${currentVersions.map(v=>`<div class="version-item"><div><b>${v.version}</b><br><small style="color:#8AA39B">${v.changelog||''} • ${v.file_name}</small></div><div style="display:flex;gap:6px"><button class="btn-ghost" onclick="window.open('${v.file_url}','_blank')">Скачать</button>${canEdit?`<button class="btn-danger" style="padding:8px 10px" onclick="deleteVersion(${v.id})">Удалить</button>`:''}</div></div>`).join('')}
+  ${canEdit?`<button class="btn-teal" style="width:100%;margin-top:10px" onclick="openVersionModal()">+ Добавить новую версию</button>`:''}
+  </div>`;
+  let ownerHtml = canEdit ? `
+  <div style="background:#2A2A1A;border:1px solid #5A4A00;padding:12px;margin-top:14px">
+  <b>⚙️ Твой мод — ты можешь:</b>
+  <div class="row"><button class="btn-teal" onclick="openEdit()">✏️ Редактировать</button><button class="btn-red" onclick="deleteMyMod()">🗑 Удалить мод</button></div>
+  <div class="row"><button class="btn-dark" onclick="openVersionModal()">+ Новая версия</button><button class="btn-dark" onclick="openEdit()">🖼️ Сменить иконку / картинки</button></div>
+  </div>` : '';
+  let adminHtml = currentProfile?.is_admin ? `<div style="background:#2A1A1A;border:1px solid #C62828;padding:10px;margin-top:10px"><b>Админ:</b><div class="row"><button class="btn-teal" onclick="toggleModVerify('${m.sbId}', ${!m.verified})">${m.verified?'Снять галочку':'Дать галочку ✓'}</button><button class="btn-red" onclick="deleteMyMod()">Удалить (админ)</button></div></div>` : '';
   document.getElementById('modSheet').innerHTML=`
-  <h3 class="pixel" style="font-size:13px">${m.name} ${m.verified?'✓':''}</h3>
-  <p>${m.full||m.desc}</p>
-  <p><b>Автор:</b> ${m.author} ${m.author_verified?'✓':''} • <b>Версия:</b> ${m.ver} • <b>Загрузчик:</b> ${m.loader}<br>${m.url?`<b>Оригинал:</b> <a href="${m.url}" target="_blank" style="color:#22A08C">${m.url}</a>`:''}<br>${m.file_url?`<b>Файл:</b> <a href="${m.file_url}" target="_blank" style="color:#22A08C">Скачать из Supabase</a>`:''}</p>
-  ${currentProfile?.is_admin ? `<div style="background:#2A2A1A;border:1px solid #5A4A00;padding:10px;margin-top:10px"><b>Админ-действия:</b><div class="row"><button class="btn-teal" onclick="toggleModVerify('${m.sbId}', ${!m.verified})">${m.verified?'Снять галочку с мода':'Дать галочку моду ✓'}</button></div></div>` : ''}
-  <div class="row"><button class="btn-dark" onclick="goScreen('home')">Назад</button><button class="btn-teal" onclick="downloadMod('${m.id}')">Скачать</button></div>`;
+  ${m.icon_url?`<img src="${m.icon_url}" style="width:100%;height:200px;object-fit:cover;border:1px solid var(--line)">`:''}
+  <h3 class="pixel" style="font-size:13px;margin-top:12px">${m.name} ${m.verified?'✓':''}</h3>
+  <p style="margin-top:8px;line-height:1.6">${m.full||m.desc}</p>
+  <p><b>Автор:</b> ${m.author} • <b>Версия:</b> ${m.ver} • <b>Загрузчик:</b> ${m.loader} • <b>Скачиваний:</b> ${m.dl}<br>${m.file_url?`<b>Файл:</b> <a href="${m.file_url}" target="_blank" style="color:#22A08C">Скачать из Supabase</a>`:''}</p>
+  ${galleryHtml}
+  ${versionsHtml}
+  ${ownerHtml}
+  ${adminHtml}
+  <div class="row"><button class="btn-dark" onclick="goScreen('home')">Назад</button><button class="btn-teal" onclick="downloadMod('${m.id}')">Скачать основную</button></div>`;
   goScreen('mod');
 }
-async function downloadMod(id){
-  let m=currentList.find(x=>x.id==id)||ours.find(x=>x.id==id); if(!m) return;
-  if(m.file_url) window.open(m.file_url,'_blank');
-  else if(m.url) window.open(m.url,'_blank');
-  else toast('У мода нет файла');
-  if(m.sbId) await supabaseClient.from('mods').update({ downloads:(m.dl||0)+1 }).eq('id', m.sbId);
-}
+async function downloadMod(id){ let m=currentList.find(x=>x.id==id)||ours.find(x=>x.id==id); if(!m) return; if(m.file_url) window.open(m.file_url,'_blank'); else if(m.url) window.open(m.url,'_blank'); else toast('У мода нет файла'); if(m.sbId) await supabaseClient.from('mods').update({ downloads:(m.dl||0)+1 }).eq('id', m.sbId); }
+
+// ===== ИКОНКА И ГАЛЕРЕЯ ПРИ СОЗДАНИИ =====
 function onFile(f){if(!f)return;picked=f;document.getElementById('mname').value=document.getElementById('mname').value||f.name.replace(/\.[^.]+$/,'');document.getElementById('pickedFile').textContent='Выбран: '+f.name+' ('+(f.size/1024).toFixed(0)+' KB)';toast('Файл '+f.name+' принят');}
-let drop=document.getElementById('drop');
-drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');onFile(e.dataTransfer.files[0])};
+function onIconFile(f){ if(!f) return; pickedIcon=f; let url=URL.createObjectURL(f); document.getElementById('iconPreviewImg').src=url; document.getElementById('iconPreviewImg').style.display='block'; document.getElementById('iconPreviewText').style.display='none'; toast('Иконка выбрана'); }
+function onGalleryFiles(files){ pickedGallery=[...pickedGallery, ...Array.from(files)].slice(0,5); renderGalleryPreview(); }
+function renderGalleryPreview(){ document.getElementById('galleryPreview').innerHTML = pickedGallery.map((f,i)=>`<div class="g-wrap"><img src="${URL.createObjectURL(f)}"><button class="g-del" onclick="removeGalleryPreview(${i})">✕</button></div>`).join(''); }
+function removeGalleryPreview(i){ pickedGallery.splice(i,1); renderGalleryPreview(); }
+let drop=document.getElementById('drop'); drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')}; drop.ondragleave=()=>drop.classList.remove('over'); drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');onFile(e.dataTransfer.files[0])};
+
+async function uploadImageFile(file, prefix){
+  let path = prefix+'_'+Date.now()+'_'+file.name.replace(/\s/g,'_');
+  let { error } = await supabaseClient.storage.from('mods').upload(path, file);
+  if(error) throw error;
+  let { data } = supabaseClient.storage.from('mods').getPublicUrl(path);
+  return data.publicUrl;
+}
+
 async function submitMod(){
   if(!currentUser){ toast('Сначала войди!'); goScreen('auth'); return; }
   let name=document.getElementById('mname').value||(picked?picked.name:'Без названия');
   let desc=document.getElementById('mdesc').value||'Без описания';
+  let version=document.getElementById('mversion').value||'1.0.0';
   let game=document.getElementById('mgame').value;
   let ext=picked?picked.name.split('.').pop().toLowerCase():'';
   if(game==='rust' && ext && ext!=='hmod'){toast('Для Rust только .hmod!');return;}
@@ -430,76 +385,133 @@ async function submitMod(){
   let btn=document.getElementById('uploadBtn'); btn.textContent='Загружаю...'; btn.disabled=true;
   goScreen('home');
   document.getElementById('queue').classList.add('show'); document.getElementById('qname').textContent=name;
-  document.getElementById('qstatus').textContent='Загрузка в Supabase Storage...'; document.getElementById('qbar').style.width='30%';
+  document.getElementById('qstatus').textContent='Загрузка файла + иконки + картинок...'; document.getElementById('qbar').style.width='30%';
   try{
+    let iconUrl = pickedIcon ? await uploadImageFile(pickedIcon, 'icon') : null;
+    let galleryUrls = [];
+    for(let f of pickedGallery){ galleryUrls.push(await uploadImageFile(f, 'gallery')); }
+    document.getElementById('qbar').style.width='60%';
     let filePath = Date.now()+'_'+picked.name;
     let { error: upErr } = await supabaseClient.storage.from('mods').upload(filePath, picked);
     if(upErr) throw upErr;
     let { data: pub } = supabaseClient.storage.from('mods').getPublicUrl(filePath);
-    document.getElementById('qstatus').textContent='Запись в базу...'; document.getElementById('qbar').style.width='70%';
     let author = currentProfile?.username || currentUser.email.split('@')[0];
-    // Без author_verified/is_verified в insert — чтобы не падало если колонок нет, галочку ставим потом в админке
-    let { error: dbErr } = await supabaseClient.from('mods').insert({ name, description:desc, game, type:'mod', loader:game==='rust'?'horizon':game==='java'?'fabric':'vanilla', version:game==='rust'?'26.3':game==='java'?'1.21':'bedrock', author, file_url:pub.publicUrl, file_name:picked.name, downloads:0, status:'pending' });
+    let { error: dbErr } = await supabaseClient.from('mods').insert({ name, description:desc, game, type:'mod', loader:game==='rust'?'horizon':game==='java'?'fabric':'vanilla', version, author, owner_id: currentUser.id, file_url:pub.publicUrl, file_name:picked.name, downloads:0, status:'pending', icon_url: iconUrl, gallery: galleryUrls });
     if(dbErr) throw dbErr;
-    document.getElementById('qstatus').textContent='Готово — ждёт проверки админом'; document.getElementById('qbar').style.width='100%';
+    document.getElementById('qstatus').textContent='Готово — ждёт проверки'; document.getElementById('qbar').style.width='100%';
     toast('Мод отправлен на проверку');
+    picked=null; pickedIcon=null; pickedGallery=[];
+    document.getElementById('iconPreviewImg').style.display='none'; document.getElementById('iconPreviewText').style.display='block'; document.getElementById('galleryPreview').innerHTML='';
     await loadFromSupabase();
   }catch(e){ document.getElementById('qstatus').textContent='Ошибка: '+e.message; toast('Ошибка: '+e.message); }
-  btn.textContent='Отправить на проверку'; btn.disabled=false; picked=null;
+  btn.textContent='Отправить на проверку'; btn.disabled=false;
 }
+
+// ===== УДАЛИТЬ СВОЙ МОД =====
+async function deleteMyMod(){
+  if(!currentMod) return;
+  let can = currentProfile?.is_admin || currentMod.author_id===currentUser?.id || currentMod.author===(currentProfile?.username||'');
+  if(!can){ toast('Ты не автор этого мода!'); return; }
+  if(!confirm('Удалить мод "'+currentMod.name+'" навсегда? Все версии тоже удалятся.')) return;
+  let { error } = await supabaseClient.from('mods').delete().eq('id', currentMod.sbId);
+  if(error){ toast('Ошибка: '+error.message); return; }
+  toast('Мод удалён');
+  await loadFromSupabase(); goScreen('home');
+}
+
+// ===== РЕДАКТИРОВАТЬ =====
+function openEdit(){
+  if(!currentMod) return;
+  editingModId = currentMod.sbId;
+  document.getElementById('editName').value = currentMod.name;
+  document.getElementById('editDesc').value = currentMod.desc;
+  document.getElementById('editVersion').value = currentMod.ver;
+  editIconFile=null; editGalleryFiles=[];
+  document.getElementById('editIconPreview').textContent='';
+  document.getElementById('editModal').classList.add('show');
+}
+function closeEdit(){ document.getElementById('editModal').classList.remove('show'); }
+function onEditIcon(f){ if(!f) return; editIconFile=f; document.getElementById('editIconPreview').textContent='Новая иконка: '+f.name; }
+function onEditGallery(files){ editGalleryFiles=[...editGalleryFiles, ...Array.from(files)]; toast('Добавлено картинок: '+editGalleryFiles.length); }
+async function saveEdit(){
+  let name=document.getElementById('editName').value;
+  let desc=document.getElementById('editDesc').value;
+  let ver=document.getElementById('editVersion').value;
+  if(!name){ toast('Название пустое'); return; }
+  try{
+    let update = { name, description:desc, version:ver };
+    if(editIconFile){ update.icon_url = await uploadImageFile(editIconFile, 'icon'); }
+    if(editGalleryFiles.length){
+      let newUrls = [];
+      for(let f of editGalleryFiles){ newUrls.push(await uploadImageFile(f,'gallery')); }
+      update.gallery = [...(currentMod.gallery||[]), ...newUrls].slice(0,10);
+    }
+    let { error } = await supabaseClient.from('mods').update(update).eq('id', editingModId);
+    if(error) throw error;
+    toast('Мод обновлён ✓');
+    closeEdit(); await loadFromSupabase();
+    // открыть обновлённый мод
+    let updated = ours.find(m=>m.sbId===editingModId);
+    if(updated) openMod(updated.id);
+  }catch(e){ toast('Ошибка: '+e.message); }
+}
+async function deleteGalleryImage(index){
+  if(!confirm('Удалить эту картинку из описания?')) return;
+  let newGallery = [...(currentMod.gallery||[])]; newGallery.splice(index,1);
+  await supabaseClient.from('mods').update({ gallery: newGallery }).eq('id', currentMod.sbId);
+  toast('Картинка удалена');
+  await loadFromSupabase();
+  let updated = ours.find(m=>m.sbId===currentMod.sbId);
+  if(updated) openMod(updated.id);
+}
+
+// ===== ВЕРСИИ =====
+function openVersionModal(){ document.getElementById('versionModal').classList.add('show'); document.getElementById('newVersionName').value=''; document.getElementById('newVersionChangelog').value=''; versionFile=null; document.getElementById('versionFileName').textContent='📦 Нажми — файл новой версии'; }
+function closeVersionModal(){ document.getElementById('versionModal').classList.remove('show'); }
+function onVersionFile(f){ if(!f) return; versionFile=f; document.getElementById('versionFileName').textContent='Выбран: '+f.name; }
+async function saveVersion(){
+  let ver=document.getElementById('newVersionName').value;
+  let changelog=document.getElementById('newVersionChangelog').value;
+  if(!ver || !versionFile){ toast('Укажи версию и файл!'); return; }
+  try{
+    let filePath = Date.now()+'_v_'+versionFile.name;
+    let { error: upErr } = await supabaseClient.storage.from('mods').upload(filePath, versionFile);
+    if(upErr) throw upErr;
+    let { data: pub } = supabaseClient.storage.from('mods').getPublicUrl(filePath);
+    let { error } = await supabaseClient.from('mod_versions').insert({ mod_id: currentMod.sbId, version: ver, file_url: pub.publicUrl, file_name: versionFile.name, changelog });
+    if(error) throw error;
+    toast('Новая версия '+ver+' добавлена ✓');
+    closeVersionModal(); await loadFromSupabase();
+    let updated = ours.find(m=>m.sbId===currentMod.sbId);
+    if(updated) openMod(updated.id);
+  }catch(e){ toast('Ошибка: '+e.message); }
+}
+async function deleteVersion(versionId){
+  if(!confirm('Удалить эту версию?')) return;
+  await supabaseClient.from('mod_versions').delete().eq('id', versionId);
+  toast('Версия удалена');
+  await loadFromSupabase();
+  let updated = ours.find(m=>m.sbId===currentMod.sbId);
+  if(updated) openMod(updated.id);
+}
+
 function renderAdmin(){
   document.getElementById('adminList').innerHTML = pending.length? pending.map(p=>`<div class="admin-item"><div><b>${p.name}</b><br><small style="color:#8AA39B">${p.game} • ${p.fileName||'—'} • ${p.desc} • Автор: ${p.author}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn-teal" style="padding:8px 12px" onclick="approvePending(${p.sbId})">Принять ✓</button><button class="btn-dark" style="padding:8px 12px" onclick="rejectPending(${p.sbId})">Отклонить</button></div></div>`).join('') : '<p style="color:#8AA39B;margin-top:8px">Очередь пуста.</p>';
 }
-async function approvePending(sbId){
-  if(!currentProfile?.is_admin){ toast('Только админ может проверять!'); return; }
-  let { error } = await supabaseClient.from('mods').update({ status:'approved' }).eq('id', sbId);
-  if(error){ toast('Ошибка: '+error.message); return; }
-  toast('Мод принят и опубликован'); await loadFromSupabase(); renderAdmin();
-}
-async function rejectPending(sbId){
-  if(!currentProfile?.is_admin){ toast('Только админ!'); return; }
-  await supabaseClient.from('mods').delete().eq('id', sbId);
-  toast('Мод отклонён'); await loadFromSupabase(); renderAdmin();
-}
-async function toggleModVerify(sbId, val){
-  if(!currentProfile?.is_admin){ toast('Только админ!'); return; }
-  // Пытаемся поставить галочку, если колонки нет — просто сообщим
-  let { error } = await supabaseClient.from('mods').update({ is_verified: val }).eq('id', sbId);
-  if(error){ toast('Добавь колонку is_verified в SQL: alter table mods add column is_verified boolean default false'); return; }
-  toast(val ? 'Галочка моду выдана ✓' : 'Галочка с мода снята');
-  await loadFromSupabase(); goScreen('home');
-}
+async function approvePending(sbId){ if(!currentProfile?.is_admin){ toast('Только админ!'); return; } let { error } = await supabaseClient.from('mods').update({ status:'approved' }).eq('id', sbId); if(error){ toast('Ошибка: '+error.message); return; } toast('Мод принят'); await loadFromSupabase(); renderAdmin(); }
+async function rejectPending(sbId){ if(!currentProfile?.is_admin){ toast('Только админ!'); return; } await supabaseClient.from('mods').delete().eq('id', sbId); toast('Мод отклонён'); await loadFromSupabase(); renderAdmin(); }
+async function toggleModVerify(sbId, val){ if(!currentProfile?.is_admin){ toast('Только админ!'); return; } let { error } = await supabaseClient.from('mods').update({ is_verified: val }).eq('id', sbId); if(error){ toast('Добавь колонку is_verified: alter table mods add column is_verified boolean default false'); return; } toast(val ? 'Галочка моду выдана ✓' : 'Галочка снята'); await loadFromSupabase(); goScreen('home'); }
 async function loadUsers(){
   if(!currentProfile?.is_admin){ document.getElementById('usersList').innerHTML='<p>Только для админов</p>'; return; }
   let { data, error } = await supabaseClient.from('profiles').select('*').order('created_at',{ascending:false});
   if(error){ document.getElementById('usersList').innerHTML='Ошибка: '+error.message; return; }
   allUsers=data||[];
-  document.getElementById('usersList').innerHTML = allUsers.map(u=>`
-  <div class="user-item">
-  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${u.username}</b> ${u.is_verified?'✓':''} <br><small style="color:#8AA39B">${u.id.slice(0,8)}... • ${new Date(u.created_at).toLocaleDateString()}</small></div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap">
-  ${u.username==='tomatik_dev' ? '<span class="tag admin">ГЛАВНЫЙ АДМИН</span>' : `<button class="btn-teal" style="padding:8px 10px" onclick="toggleAdmin('${u.id}', ${!u.is_admin})">${u.is_admin?'Снять админа':'Сделать админом'}</button>`}
-  <button class="btn-dark" style="padding:8px 10px" onclick="toggleUserVerify('${u.id}', ${!u.is_verified})">${u.is_verified?'Снять галочку':'Дать галочку ✓'}</button>
-  </div></div>
-  <div style="margin-top:8px;display:flex;gap:6px">${u.is_admin?'<span class="tag admin">ADMIN</span>':''}${u.is_verified?'<span class="tag ver">VERIFIED</span>':''}</div>
-  </div>`).join('') || '<p>Нет пользователей</p>';
+  document.getElementById('usersList').innerHTML = allUsers.map(u=>`<div class="user-item"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${u.username}</b> ${u.is_verified?'✓':''} <br><small style="color:#8AA39B">${u.id.slice(0,8)}... • ${new Date(u.created_at).toLocaleDateString()}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap">${u.username==='tomatik_dev' ? '<span class="tag admin">ГЛАВНЫЙ АДМИН</span>' : `<button class="btn-teal" style="padding:8px 10px" onclick="toggleAdmin('${u.id}', ${!u.is_admin})">${u.is_admin?'Снять админа':'Сделать админом'}</button>`}<button class="btn-dark" style="padding:8px 10px" onclick="toggleUserVerify('${u.id}', ${!u.is_verified})">${u.is_verified?'Снять галочку':'Дать галочку ✓'}</button></div></div><div style="margin-top:8px;display:flex;gap:6px">${u.is_admin?'<span class="tag admin">ADMIN</span>':''}${u.is_verified?'<span class="tag ver">VERIFIED</span>':''}</div></div>`).join('') || '<p>Нет пользователей</p>';
 }
-async function toggleAdmin(id, val){
-  let u = allUsers.find(x=>x.id===id);
-  if(u?.username==='tomatik_dev' && !val){ toast('tomatik_dev нельзя снять — он главный'); return; }
-  await supabaseClient.from('profiles').update({ is_admin: val }).eq('id', id);
-  toast(val ? 'Админ выдан' : 'Админ снят');
-  await refreshUser(); loadUsers();
-}
-async function toggleUserVerify(id, val){
-  if(!currentProfile?.is_admin){ toast('Только админ!'); return; }
-  await supabaseClient.from('profiles').update({ is_verified: val }).eq('id', id);
-  toast(val ? 'Галочка человеку выдана ✓' : 'Галочка снята');
-  loadUsers();
-}
+async function toggleAdmin(id, val){ let u = allUsers.find(x=>x.id===id); if(u?.username==='tomatik_dev' && !val){ toast('tomatik_dev нельзя снять'); return; } await supabaseClient.from('profiles').update({ is_admin: val }).eq('id', id); toast(val ? 'Админ выдан' : 'Админ снят'); await refreshUser(); loadUsers(); }
+async function toggleUserVerify(id, val){ if(!currentProfile?.is_admin){ toast('Только админ!'); return; } await supabaseClient.from('profiles').update({ is_verified: val }).eq('id', id); toast(val ? 'Галочка человеку выдана ✓' : 'Галочка снята'); loadUsers(); }
 function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3000)}
-document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='k'){e.preventDefault();document.getElementById('q').focus()}});
 (async()=>{ await refreshUser(); await loadFromSupabase(); })();
 </script>
 </body>
-  </html>
+</html>
