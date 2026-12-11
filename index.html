@@ -3,105 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>modscodes</title>
+<title>modscodes — PIXEL</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
-:root{--bg:#121A18;--card:#25332F;--line:#31423D;--teal:#1E8A7A;--teal2:#22A08C;--text:#E8F0ED;--muted:#8AA39B}
-body{background:var(--bg);color:var(--text);font-family:'Rubik',sans-serif;min-height:100vh}
-.pixel{font-family:'Press Start 2P',monospace}
+:root{--bg:#0F1B18;--card:#1E2E2A;--card2:#253832;--line:#0A0F0D;--teal:#1E8A7A;--teal2:#2EC4A8;--yellow:#FFD23F;--text:#E8F0ED;--muted:#8AA39B}
+body{background:var(--bg);color:var(--text);font-family:'Rubik',sans-serif;min-height:100vh;background-image:linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);background-size:16px 16px}
+.pixel{font-family:'Press Start 2P',monospace;letter-spacing:0}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+/* ПИКСЕЛЬНАЯ РАМКА - везде */
+.px{border:3px solid #000;box-shadow:4px 4px 0 #000, inset 0 0 0 1px rgba(255,255,255,.15)}
+.px-btn{border:3px solid #000;box-shadow:4px 4px 0 #000;text-transform:uppercase}
+.px-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+img{image-rendering:pixelated}
 svg{display:block;flex-shrink:0}
 .app{max-width:1280px;margin:0 auto;display:flex;min-height:100vh}
-.sidebar{width:240px;flex-shrink:0;padding:20px 14px;border-right:1px solid var(--line);display:none;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.sidebar{width:250px;flex-shrink:0;padding:20px 14px;border-right:4px solid #000;display:none;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;background:#16241F}
 .logo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.logo-ic{width:38px;height:38px;background:var(--teal);border:2px solid #000;display:flex;align-items:center;justify-content:center}
-.logo-ic svg{width:22px;height:22px;fill:#fff}
-.me-box{background:var(--card);border:1px solid var(--line);padding:12px;margin-bottom:14px}
+.logo-ic{width:44px;height:44px;background:var(--teal);border:3px solid #000;box-shadow:3px 3px 0 #000;display:flex;align-items:center;justify-content:center}
+.logo-ic svg{width:24px;height:24px;fill:#fff}
+.me-box{background:var(--card);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px;margin-bottom:14px}
 .me-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.tag{font-size:10px;font-weight:800;padding:4px 7px;background:#1A2422;border:1px solid var(--line)}
-.tag.admin{background:#C62828;color:#fff;border-color:#C62828}
-.tag.ver{background:#1E8A7A;color:#fff;border-color:#1E8A7A}
-.nav-btn{display:flex;align-items:center;gap:12px;padding:12px;font-weight:600;font-size:14px;color:var(--muted)}
-.nav-btn.active{background:var(--card);color:#fff}
-.nav-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.side-foot{margin-top:auto;background:var(--card);padding:12px;font-size:12px;color:var(--muted);line-height:1.5}
-.main{flex:1;min-width:0;padding:20px 20px 100px}
+.tag{font-size:9px;font-weight:800;padding:5px 7px;background:#0F1B18;border:2px solid #000;font-family:'Press Start 2P'}
+.tag.admin{background:#C62828;color:#fff}
+.tag.ver{background:#1E8A7A;color:#fff}
+.nav-btn{display:flex;align-items:center;gap:12px;padding:12px;font-weight:700;font-size:13px;color:var(--muted);border:3px solid transparent}
+.nav-btn.active{background:var(--card);color:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000}
+.nav-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter}
+.side-foot{margin-top:auto;background:var(--card);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px;font-size:12px;color:var(--muted);line-height:1.5}
+.main{flex:1;min-width:0;padding:20px 20px 110px}
 .topbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.pc-add{margin-left:auto;background:var(--teal);color:#fff;padding:11px 18px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 #0F5A4E}
+.topbar h1{text-shadow:3px 3px 0 #000}
+.pc-add{margin-left:auto;background:var(--teal);color:#fff;padding:12px 16px;font-weight:800;font-size:12px;display:flex;align-items:center;gap:8px}
 .screen{display:none}.screen.active{display:block}
-.search{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.search{display:flex;align-items:center;gap:12px;background:var(--card);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:14px 16px}
 .search svg{width:20px;height:20px;fill:#fff}
 .search input{flex:1;background:none;border:none;outline:none;color:#fff;font-family:'Press Start 2P';font-size:11px}
-.filter-row{display:flex;gap:10px;margin:14px 0}
-.filter-btn{flex:1;background:var(--card);border:1px solid var(--line);padding:13px 14px;display:flex;align-items:center;justify-content:space-between;font-family:'Press Start 2P';font-size:11px}
-.add-btn{flex:1;background:var(--teal);padding:13px 14px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Press Start 2P';font-size:11px;color:#fff;box-shadow:0 3px 0 #0F5A4E}
+.search input::placeholder{color:var(--muted)}
+.filter-row{display:flex;gap:12px;margin:14px 0}
+.filter-btn{flex:1;background:var(--card);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;font-family:'Press Start 2P';font-size:10px}
+.filter-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.add-btn{flex:1;background:var(--teal);padding:13px 14px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Press Start 2P';font-size:10px;color:#fff}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{padding:8px 13px;background:#1A2422;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
-.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
-select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10px;outline:none;font-weight:600;width:100%}
-.list{display:flex;flex-direction:column;gap:12px}
-.card{background:var(--card);border:1px solid var(--line);display:flex;overflow:hidden;cursor:pointer}
-.card:hover{border-color:var(--teal)}
-.card-img{width:118px;flex-shrink:0;min-height:118px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#333}
+.chip{padding:9px 11px;background:#0F1B18;border:2px solid #000;box-shadow:2px 2px 0 #000;font-size:12px;font-weight:700;color:var(--muted)}
+.chip.on{background:var(--teal);color:#fff}
+select{background:#0F1B18;color:#fff;border:3px solid #000;padding:10px;outline:none;font-weight:700;width:100%;font-family:'Rubik'}
+.list{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:3px solid #000;box-shadow:5px 5px 0 #000;display:flex;overflow:hidden;cursor:pointer}
+.card:hover{border-color:var(--teal2);transform:translate(-1px,-1px);box-shadow:6px 6px 0 #000}
+.card-img{width:118px;flex-shrink:0;min-height:118px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#333;border-right:3px solid #000}
 .card-img img{width:100%;height:100%;object-fit:cover}
-.card-img .ph{color:#fff;font-family:'Press Start 2P';font-size:9px;text-align:center;padding:8px}
-.card-img .badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);font-size:10px;font-weight:700;padding:4px 7px}
+.card-img .ph{color:#fff;font-family:'Press Start 2P';font-size:9px;text-align:center;padding:8px;line-height:1.6}
+.card-img .badge{position:absolute;top:8px;left:8px;background:#000;font-size:9px;font-weight:800;padding:5px 7px;font-family:'Press Start 2P'}
 .card-body{flex:1;padding:14px;min-width:0}
-.card-body h3{font-size:15px;line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.card-body p{font-size:13px;color:var(--muted);line-height:1.5;margin:5px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-body h3{font-size:14px;line-height:1.4;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card-body p{font-size:13px;color:var(--muted);line-height:1.5;margin:6px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
-.ver{color:#4ADE80;font-weight:700;display:flex;align-items:center;gap:4px}
+.ver{color:#4ADE80;font-weight:800}
 .card-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
-.btn-dl{background:var(--teal);color:#fff;padding:8px 14px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
-.btn-ghost{background:#1A2422;border:1px solid var(--line);padding:8px 13px;font-weight:600;font-size:13px;color:#fff}
-.btn-danger{background:#C62828;color:#fff;padding:8px 13px;font-weight:700;font-size:13px}
-.empty{background:var(--card);border:1px dashed var(--line);padding:36px 20px;text-align:center;color:var(--muted);line-height:1.6}
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#1A2422;border-top:1px solid var(--line);display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-.bottom-in{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:8px}
-.bn-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;color:var(--muted);font-size:11px;font-weight:600}
-.bn-btn.active{background:var(--teal);color:#fff}
-.bn-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bn-plus{width:44px;height:44px;background:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 0 #0F5A4E}
-.bn-plus svg{width:22px;height:22px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round}
+.btn-dl{background:var(--teal);color:#fff;padding:9px 14px;font-weight:800;font-size:12px;display:flex;align-items:center;gap:6px}
+.btn-ghost{background:#0F1B18;border:2px solid #000;box-shadow:2px 2px 0 #000;padding:9px 13px;font-weight:700;font-size:12px;color:#fff}
+.btn-danger{background:#C62828;color:#fff;padding:9px 13px;font-weight:800;font-size:12px}
+.empty{background:var(--card);border:3px dashed #4A5F59;padding:36px 20px;text-align:center;color:var(--muted);line-height:1.6}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0F1B18;border-top:4px solid #000;display:flex;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bottom-in{width:100%;max-width:560px;background:var(--card);border:3px solid #000;box-shadow:4px 4px 0 #000;display:flex;align-items:center;justify-content:space-between;padding:6px}
+.bn-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;color:var(--muted);font-size:10px;font-weight:800;font-family:'Press Start 2P'}
+.bn-btn.active{background:var(--teal);color:#fff;border:2px solid #000}
+.bn-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:square}
+.bn-plus{width:48px;height:48px;background:var(--yellow);border:3px solid #000;box-shadow:3px 3px 0 #000;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bn-plus svg{width:22px;height:22px;stroke:#000;stroke-width:3;fill:none;stroke-linecap:square}
 .screen-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.back-btn{width:36px;height:36px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.back-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.drop{border:2px dashed #4A5F59;background:#121A18;padding:18px;text-align:center;cursor:pointer;margin:12px 0}
-.drop.over{border-color:var(--teal);background:#17332E}
-.drop svg{width:30px;height:30px;stroke:var(--muted);fill:none;stroke-width:1.8;margin:0 auto 8px}
-.inp{width:100%;background:#121A18;border:1px solid var(--line);color:#fff;padding:12px;outline:none;font-family:'Rubik';margin-top:8px}
-.inp:focus{border-color:var(--teal)}
-.moder{background:#2A2A1A;border:1px solid #5A4A00;padding:12px;font-size:12px;line-height:1.6;margin-top:10px;color:#E8DFA0}
-.row{display:flex;gap:8px;margin-top:14px}.row>*{flex:1}
-.btn-dark{background:#121A18;border:1px solid var(--line);padding:12px;font-weight:700;color:#fff}
-.btn-teal{background:var(--teal);padding:12px;font-weight:700;color:#fff}
-.btn-red{background:#C62828;padding:12px;font-weight:700;color:#fff}
-.queue{display:none;background:#17332E;border:1px solid var(--teal);padding:12px;margin-top:14px;font-size:12px;line-height:1.6}.queue.show{display:block}
-.bar{height:8px;background:#121A18;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0%;background:var(--teal2);transition:.4s}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#0F1513;border:1px solid var(--line);padding:12px 16px;font-size:13px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.admin-item{background:#121A18;border:1px solid var(--line);padding:12px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
-.user-item{background:#121A18;border:1px solid var(--line);padding:12px;margin-top:8px}
-.settings-card{background:var(--card);border:1px solid var(--line);padding:14px;margin-bottom:12px}
-.settings-card h3{font-size:13px;margin-bottom:8px}
-.settings-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.back-btn{width:38px;height:38px;background:var(--card);border:3px solid #000;box-shadow:3px 3px 0 #000;display:flex;align-items:center;justify-content:center}
+.back-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:square}
+.drop{border:3px dashed #4A5F59;background:#0F1B18;padding:18px;text-align:center;cursor:pointer;margin:12px 0}
+.drop.over{border-color:var(--teal2);background:#17332E}
+.drop svg{width:30px;height:30px;stroke:var(--muted);fill:none;stroke-width:2;margin:0 auto 8px}
+.inp{width:100%;background:#0F1B18;border:3px solid #000;box-shadow:3px 3px 0 #000;color:#fff;padding:12px;outline:none;font-family:'Rubik';margin-top:8px}
+.inp:focus{border-color:var(--teal2)}
+.moder{background:#2A2A1A;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:12px;font-size:12px;line-height:1.6;margin-top:10px;color:#E8DFA0}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}
+.btn-dark{background:#0F1B18;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:12px;font-weight:800;color:#fff;font-size:12px}
+.btn-teal{background:var(--teal);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px;font-weight:800;color:#fff;font-size:12px}
+.btn-red{background:#C62828;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px;font-weight:800;color:#fff;font-size:12px}
+.queue{display:none;background:#17332E;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px;margin-top:14px;font-size:12px;line-height:1.6}.queue.show{display:block}
+.bar{height:12px;background:#0F1B18;border:2px solid #000;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0%;background:var(--teal2);transition:.4s}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#0F1513;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px 16px;font-size:13px;font-weight:700;z-index:200;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.admin-item{background:#0F1B18;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:12px;margin-top:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.user-item{background:#0F1B18;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:12px;margin-top:10px}
+.settings-card{background:var(--card);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:14px;margin-bottom:14px}
+.settings-card h3{font-size:11px;margin-bottom:8px;font-family:'Press Start 2P'}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:2px solid #000}
 .settings-row:last-child{border-bottom:none}
 .settings-row small{color:var(--muted);font-size:11px}
-.settings-row .go{font-size:18px;color:var(--muted)}
-.status-dot{width:8px;height:8px;background:#4ADE80;box-shadow:0 0 6px #4ADE80;display:inline-block}
-.auth-box{max-width:420px;margin:20px auto;background:var(--card);border:1px solid var(--line);padding:22px}
-.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;padding:10px;background:#1A2422;border:1px solid var(--line);font-weight:700}.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-.gallery{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.gallery img{width:110px;height:110px;object-fit:cover;border:1px solid var(--line);cursor:pointer}
+.status-dot{width:10px;height:10px;background:#4ADE80;border:2px solid #000;display:inline-block}
+.auth-box{max-width:420px;margin:20px auto;background:var(--card);border:3px solid #000;box-shadow:5px 5px 0 #000;padding:22px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;padding:11px;background:#0F1B18;border:3px solid #000;font-weight:800}.tabs button.on{background:var(--teal);color:#fff}
+.gallery{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.gallery img{width:110px;height:110px;object-fit:cover;border:3px solid #000;box-shadow:3px 3px 0 #000}
 .gallery .g-wrap{position:relative}
-.gallery .g-del{position:absolute;top:2px;right:2px;background:#C62828;color:#fff;font-size:11px;padding:2px 6px}
-.icon-preview{width:100%;height:180px;object-fit:cover;border:1px solid var(--line);background:#121A18;display:flex;align-items:center;justify-content:center;color:#8AA39B}
-.version-item{background:#121A18;border:1px solid var(--line);padding:10px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.gallery .g-del{position:absolute;top:2px;right:2px;background:#C62828;color:#fff;font-size:11px;padding:3px 7px;border:2px solid #000}
+.version-item{background:#0F1B18;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:10px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:none;align-items:flex-end;justify-content:center}
 .modal.show{display:flex}
-.modal-box{background:var(--card);width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:16px;border:1px solid var(--line)}
-@media(min-width:900px){.sidebar{display:flex}.main{padding:24px 28px 40px}.bottom-nav{display:none}.main{padding-bottom:40px}.list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card-img{width:132px}.modal{align-items:center}}
+.modal-box{background:var(--card);width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:16px;border:3px solid #000;box-shadow:6px 6px 0 #000}
+@media(min-width:900px){.sidebar{display:flex}.main{padding:24px 28px 40px}.bottom-nav{display:none}.main{padding-bottom:40px}.list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card-img{width:132px}.modal{align-items:center}}
 @media(min-width:1200px){.list{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:899px){.pc-add{display:none}.main{padding:14px 14px 110px}.card-img{width:96px;min-height:96px}}
 </style>
@@ -110,20 +116,20 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 
 <div class="app">
 <aside class="sidebar">
-<div class="logo"><div class="logo-ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 8l10 6 10-6-10-6zM2 13l10 6 10-6"/></svg></div><div><b>modscodes</b><br><span>Java • Bedrock • Rust</span></div></div>
+<div class="logo"><div class="logo-ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 8l10 6 10-6-10-6zM2 13l10 6 10-6"/></svg></div><div><b class="pixel" style="font-size:11px">MODSCODES</b><br><span style="font-size:10px;color:#8AA39B">PIXEL • JAVA • RUST</span></div></div>
 <div class="me-box"><div><b id="meName">Гость</b><br><span id="meRole" style="font-size:11px;color:#8AA39B">Не вошёл</span></div><div class="me-tags" id="meTags"></div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn-ghost" style="flex:1" onclick="goScreen('auth')">Войти</button><button class="btn-ghost" style="flex:1;display:none" id="logoutBtn" onclick="logout()">Выйти</button></div></div>
-<button class="nav-btn active" onclick="goScreen('home',this)"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v12a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21V12h6v9"/></svg>Каталог</button>
-<button class="nav-btn" onclick="goScreen('settings',this)"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51h.01a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Настройки</button>
-<button class="nav-btn" id="adminNav" style="display:none" onclick="goScreen('admin',this)"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z"/><path d="M9 12l2 2 4-4"/></svg>Админка <span id="pendingCountPC" style="margin-left:auto;background:#1E8A7A;padding:3px 7px;font-size:11px;color:#fff">0</span></button>
-<button class="nav-btn" id="usersNav" style="display:none" onclick="goScreen('users',this)"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 10-4-4 4 4 0 004 4zM4 20c0-3.5 3.5-6 8-6s8 2.5 8 6"/></svg>Пользователи</button>
+<button class="nav-btn active" onclick="goScreen('home',this)"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v12H4z"/><path d="M9 21V12h6v9"/></svg>Каталог</button>
+<button class="nav-btn" onclick="goScreen('settings',this)"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19 15l1 1-2 2-1-1-2 1v2h-3v-2l-2-1-1 1-2-2 1-1-1-2H3v-3h2l1-2-1-1 2-2 1 1 2-1V3h3v2l2 1 1-1 2 2-1 1 1 2h2v3h-2z"/></svg>Настройки</button>
+<button class="nav-btn" id="adminNav" style="display:none" onclick="goScreen('admin',this)"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3 8-8 10-5-2-8-5-8-10V5z"/><path d="M9 12l2 2 4-4"/></svg>Админка <span id="pendingCountPC" style="margin-left:auto;background:#1E8A7A;padding:3px 7px;font-size:11px;color:#fff">0</span></button>
+<button class="nav-btn" id="usersNav" style="display:none" onclick="goScreen('users',this)"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 10-4-4 4 4 0 004 4zM4 20c0-3 4-6 8-6s8 3 8 6"/></svg>Пользователи</button>
 <div class="side-foot"><span class="status-dot"></span> <b>Supabase</b><br><span id="sbStatus">Подключаю...</span></div>
 </aside>
 
 <main class="main">
 <div class="screen" id="screen-auth">
 <div class="auth-box">
-<h2 class="pixel" style="font-size:14px">ВХОД / РЕГИСТРАЦИЯ</h2>
-<p style="font-size:13px;color:#8AA39B;margin-top:6px;line-height:1.5">Вход по логину и паролю. <b style="color:#fff">tomatik_dev</b> — главный админ.</p>
+<h2 class="pixel" style="font-size:13px;line-height:1.6">ВХОД /<br>РЕГИСТРАЦИЯ</h2>
+<p style="font-size:13px;color:#8AA39B;margin-top:10px;line-height:1.5">Вход по логину и паролю. <b style="color:#fff">tomatik_dev</b> — главный админ.</p>
 <div class="tabs"><button id="tabLogin" class="on" onclick="setAuthTab('login')">Войти</button><button id="tabReg" onclick="setAuthTab('register')">Регистрация</button></div>
 <input class="inp" id="authLogin" placeholder="Логин — например tomatik_dev">
 <input class="inp" id="authPass" type="password" placeholder="Пароль">
@@ -133,9 +139,9 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 </div>
 
 <div class="screen active" id="screen-home">
-<div class="topbar"><div><h1 class="pixel" style="font-size:14px">MODSCODES</h1><p>Каталог модов • Supabase</p></div><button class="pc-add" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить мод</button></div>
+<div class="topbar"><div><h1 class="pixel" style="font-size:14px">MODSCODES</h1><p style="font-size:11px;color:#8AA39B;margin-top:6px">ПИКСЕЛЬ КАТАЛОГ • SUPABASE</p></div><button class="pc-add px-btn" onclick="goScreen('add')">+ Добавить мод</button></div>
 <label class="search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="q" placeholder="ПОИСК..." oninput="onSearch()"></label>
-<div class="filter-row"><button class="filter-btn" onclick="goScreen('settings')">ФИЛЬТРЫ <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button><button class="add-btn" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ДОБАВИТЬ</button></div>
+<div class="filter-row"><button class="filter-btn" onclick="goScreen('settings')">ФИЛЬТРЫ ▸</button><button class="add-btn px-btn" onclick="goScreen('add')">+ ДОБАВИТЬ</button></div>
 <div id="hint" style="font-size:12px;color:#8AA39B;margin:6px 2px 12px">Загружаю...</div>
 <div class="list" id="grid"></div>
 <div id="queue" class="queue"><b>На проверке: <span id="qname">—</span></b><div id="qstatus">Загрузка...</div><div class="bar"><i id="qbar"></i></div></div>
@@ -143,9 +149,9 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 
 <div class="screen" id="screen-settings">
 <div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">НАСТРОЙКИ</h2><p style="font-size:12px;color:#8AA39B">Тут всё — профиль, фильтры, админка</p></div></div>
-<div class="settings-card"><h3>👤 ПРОФИЛЬ</h3><div id="settingsProfile"><p style="font-size:13px;color:#8AA39B">Не вошёл</p><button class="btn-teal" style="width:100%;margin-top:10px" onclick="goScreen('auth')">Войти / Зарегистрироваться</button></div></div>
-<div class="settings-card" id="settingsAdminCard" style="display:none;border-color:#C62828"><h3 style="color:#FF8A80">🛡 АДМИНКА — только для админов</h3><p style="font-size:12px;color:#8AA39B">Ты — tomatik_dev / админ.</p><div class="settings-row" onclick="goScreen('admin')"><div><b>Модерация модов</b><br><small>На проверке: <span id="pendingCountSettings">0</span> • Принять / Отклонить</small></div><span class="go">›</span></div><div class="settings-row" onclick="goScreen('users')"><div><b>Пользователи</b><br><small>Сделать админом / Снять админа • Дать галочку ✓ / Снять</small></div><span class="go">›</span></div></div>
-<div class="settings-card"><h3>🔎 ФИЛЬТРЫ</h3>
+<div class="settings-card"><h3>ПРОФИЛЬ</h3><div id="settingsProfile"><p style="font-size:13px;color:#8AA39B">Не вошёл</p><button class="btn-teal" style="width:100%;margin-top:10px" onclick="goScreen('auth')">Войти / Зарегистрироваться</button></div></div>
+<div class="settings-card" id="settingsAdminCard" style="display:none;border-color:#C62828"><h3 style="color:#FF8A80">АДМИНКА</h3><p style="font-size:12px;color:#8AA39B">Ты — tomatik_dev / админ.</p><div class="settings-row" onclick="goScreen('admin')"><div><b>Модерация модов</b><br><small>На проверке: <span id="pendingCountSettings">0</span></small></div><span class="go">›</span></div><div class="settings-row" onclick="goScreen('users')"><div><b>Пользователи</b><br><small>Сделать админом / Дать галочку ✓</small></div><span class="go">›</span></div></div>
+<div class="settings-card"><h3>ФИЛЬТРЫ</h3>
 <div style="margin-bottom:14px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ИСТОЧНИК</label><div class="chips" id="segSource" style="margin-top:8px"><button class="chip on" onclick="setSource('ours',this)">Наш каталог</button><button class="chip" onclick="setSource('modrinth',this)">Modrinth API</button><button class="chip" onclick="setSource('horizon',this)">Horizon</button></div></div>
 <div style="margin-bottom:14px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ИГРА</label><div class="chips" id="gameChips" style="margin-top:8px"><button class="chip on" onclick="setGame('all',this)">Все</button><button class="chip" onclick="setGame('java',this)">Java</button><button class="chip" onclick="setGame('bedrock',this)">Bedrock</button><button class="chip" onclick="setGame('rust',this)">Rust 26.3</button></div></div>
 <div style="margin-bottom:14px"><label style="font-size:11px;color:#8AA39B;font-weight:700">ТИП</label><div class="chips" id="typeChips" style="margin-top:8px"><button class="chip on" onclick="setType('all',this)">Все типы</button><button class="chip" onclick="setType('mod',this)">Моды</button><button class="chip" onclick="setType('shader',this)">Шейдеры</button><button class="chip" onclick="setType('resourcepack',this)">Ресурспаки</button><button class="chip" onclick="setType('modpack',this)">Модпаки</button></div></div>
@@ -153,17 +159,16 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 <div style="margin-top:12px"><label style="font-size:11px;color:#8AA39B;font-weight:700">Версия</label><select id="ver" onchange="render()"><option value="all">Все</option><option value="26.3">26.3</option><option value="1.21">1.21</option><option value="bedrock">Bedrock</option></select></div>
 <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><span id="count" style="font-size:12px;color:#8AA39B">—</span><button style="font-size:12px;color:#fff;text-decoration:underline" onclick="resetFilters()">Сбросить</button></div>
 <div class="row"><button class="btn-dark" onclick="goScreen('home')">Отмена</button><button class="btn-teal" onclick="goScreen('home');toast('Фильтры применены')">ПРИМЕНИТЬ →</button></div></div>
-<div class="settings-card"><h3>ℹ️ О ПРОЕКТЕ</h3><p style="font-size:12px;color:#8AA39B;line-height:1.6">modscodes • Supabase<br>Rust 26.3 — только .hmod<br><span id="sbStatus2">Подключаю...</span></p><button class="btn-dark" style="width:100%;margin-top:10px" onclick="logout()">Выйти</button></div>
+<div class="settings-card"><h3>О ПРОЕКТЕ</h3><p style="font-size:12px;color:#8AA39B;line-height:1.6">modscodes • PIXEL EDITION<br><span id="sbStatus2">Подключаю...</span></p><button class="btn-dark" style="width:100%;margin-top:10px" onclick="logout()">Выйти</button></div>
 </div>
 
 <div class="screen" id="screen-filters"><div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ФИЛЬТРЫ</h2></div></div><button class="btn-teal" style="width:100%" onclick="goScreen('settings')">Открыть Настройки → Фильтры</button></div>
 
-<!-- ДОБАВИТЬ - ТЕПЕРЬ С ИКОНКОЙ И КАРТИНКАМИ -->
 <div class="screen" id="screen-add">
-<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ЗАГРУЗИТЬ МОД</h2><p style="font-size:12px;color:#8AA39B">Файл + Иконка + Картинки в описание</p></div></div>
-<div style="background:var(--card);border:1px solid var(--line);padding:16px">
-<label style="font-size:11px;color:#8AA39B;font-weight:700">ИКОНКА МОДА (будет в каталоге)</label>
-<div class="drop" id="iconDrop" onclick="document.getElementById('iconFile').click()"><div id="iconPreviewText">🖼️ Нажми — выбрать иконку<br><small style="color:#8AA39B">PNG / JPG, лучше квадрат 512x512</small></div><img id="iconPreviewImg" style="display:none;width:100%;height:180px;object-fit:cover"></div>
+<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ЗАГРУЗИТЬ МОД</h2><p style="font-size:12px;color:#8AA39B">Файл + Иконка + Картинки</p></div></div>
+<div style="background:var(--card);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:16px">
+<label style="font-size:11px;color:#8AA39B;font-weight:700">ИКОНКА МОДА</label>
+<div class="drop" onclick="document.getElementById('iconFile').click()"><div id="iconPreviewText">🖼️ Нажми — выбрать иконку<br><small style="color:#8AA39B">PNG / JPG, лучше квадрат</small></div><img id="iconPreviewImg" style="display:none;width:100%;height:180px;object-fit:cover;border:3px solid #000"></div>
 <input type="file" id="iconFile" accept="image/*" hidden onchange="onIconFile(this.files[0])">
 <div class="drop" id="drop" onclick="document.getElementById('file').click()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b>Перетащи файл мода сюда</b><p style="font-size:12px;color:#8AA39B;margin-top:6px">.jar / .mrpack / .mcaddon / .mcpack / .hmod / .hshader / .zip</p><p id="pickedFile" style="font-size:12px;color:#22A08C;margin-top:8px"></p></div>
 <input type="file" id="file" hidden onchange="onFile(this.files[0])">
@@ -171,8 +176,8 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 <input class="inp" id="mdesc" placeholder="Описание">
 <input class="inp" id="mversion" placeholder="Версия — например 1.0.0" value="1.0.0">
 <select class="inp" id="mgame"><option value="rust">Rust / Horizon — 26.3 (.hmod)</option><option value="java">Java (.jar)</option><option value="bedrock">Bedrock (.mcaddon)</option></select>
-<label style="font-size:11px;color:#8AA39B;font-weight:700;display:block;margin-top:14px">КАРТИНКИ В ОПИСАНИЕ (скриншоты, до 5 шт)</label>
-<div class="drop" onclick="document.getElementById('galleryFiles').click()">📷 Нажми — добавить скриншоты в описание</div>
+<label style="font-size:11px;color:#8AA39B;font-weight:700;display:block;margin-top:14px">КАРТИНКИ В ОПИСАНИЕ (до 5 шт)</label>
+<div class="drop" onclick="document.getElementById('galleryFiles').click()">📷 Нажми — добавить скриншоты</div>
 <input type="file" id="galleryFiles" accept="image/*" multiple hidden onchange="onGalleryFiles(this.files)">
 <div class="gallery" id="galleryPreview"></div>
 <div class="moder"><b>Проверка:</b><br>Файл → Storage → запись pending → админ проверяет → в каталоге.</div>
@@ -180,27 +185,20 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 </div>
 </div>
 
-<div class="screen" id="screen-admin"><div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">АДМИНКА — МОДЫ</h2><p style="font-size:12px;color:#8AA39B">Настройки → Админка → Модерация</p></div></div><div id="adminList"></div></div>
+<div class="screen" id="screen-admin"><div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">АДМИНКА — МОДЫ</h2></div></div><div id="adminList"></div></div>
 <div class="screen" id="screen-users"><div class="screen-head"><button class="back-btn" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">ПОЛЬЗОВАТЕЛИ</h2></div></div><div id="usersList"></div></div>
-
-<!-- СТРАНИЦА МОДА - С УДАЛЕНИЕМ, ОБНОВОЙ, ВЕРСИЯМИ, КАРТИНКАМИ -->
-<div class="screen" id="screen-mod">
-<div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">МОД</h2></div></div>
-<div id="modSheet" style="background:var(--card);border:1px solid var(--line);padding:16px"></div>
-</div>
-
+<div class="screen" id="screen-mod"><div class="screen-head"><button class="back-btn" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 class="pixel" style="font-size:13px">МОД</h2></div></div><div id="modSheet" style="background:var(--card);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:16px"></div></div>
 </main>
 </div>
 
 <nav class="bottom-nav"><div class="bottom-in">
-<button class="bn-btn active" id="bn-home" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v12a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21V12h6v9"/></svg>Главная</button>
+<button class="bn-btn active" id="bn-home" onclick="goScreen('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v12H4z"/><path d="M9 21V12h6v9"/></svg>ГЛАВНАЯ</button>
 <button class="bn-plus" onclick="goScreen('add')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-<button class="bn-btn" id="bn-settings" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51h.01a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Настройки</button>
+<button class="bn-btn" id="bn-settings" onclick="goScreen('settings')"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19 15l1 1-2 2-1-1-2 1v2h-3v-2l-2-1-1 1-2-2 1-1-1-2H3v-3h2l1-2-1-1 2-2 1 1 2-1V3h3v2l2 1 1-1 2 2-1 1 1 2h2v3h-2z"/></svg>НАСТРОЙКИ</button>
 </div></nav>
 
-<!-- МОДАЛКА РЕДАКТИРОВАНИЯ -->
 <div class="modal" id="editModal"><div class="modal-box">
-<h3 class="pixel" style="font-size:12px">РЕДАКТИРОВАТЬ МОД</h3>
+<h3 class="pixel" style="font-size:11px;line-height:1.6">РЕДАКТИРОВАТЬ<br>МОД</h3>
 <input class="inp" id="editName" placeholder="Название">
 <input class="inp" id="editDesc" placeholder="Описание">
 <input class="inp" id="editVersion" placeholder="Версия">
@@ -214,10 +212,9 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 <div class="row"><button class="btn-dark" onclick="closeEdit()">Отмена</button><button class="btn-teal" onclick="saveEdit()">Сохранить</button></div>
 </div></div>
 
-<!-- МОДАЛКА НОВОЙ ВЕРСИИ -->
 <div class="modal" id="versionModal"><div class="modal-box">
-<h3 class="pixel" style="font-size:12px">НОВАЯ ВЕРСИЯ</h3>
-<p style="font-size:12px;color:#8AA39B;margin-top:6px">Загрузи новый файл — старая версия останется, люди смогут скачать любую.</p>
+<h3 class="pixel" style="font-size:11px;line-height:1.6">НОВАЯ<br>ВЕРСИЯ</h3>
+<p style="font-size:12px;color:#8AA39B;margin-top:8px">Старая версия останется, можно скачать любую.</p>
 <input class="inp" id="newVersionName" placeholder="Версия — например 1.1.0">
 <input class="inp" id="newVersionChangelog" placeholder="Что нового?">
 <div class="drop" onclick="document.getElementById('versionFile').click()"><b id="versionFileName">📦 Нажми — файл новой версии</b></div>
@@ -231,6 +228,26 @@ select{background:#1A2422;color:#fff;border:1px solid var(--line);padding:9px 10
 const SUPABASE_URL = "https://ptaturvktkkhiyhdmoyi.supabase.co";
 const SUPABASE_KEY = "sb_publishable_AENPQw4S8-6qHc-wkz4kGQ_YKnWWTPP";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ===== ФИКС: ЧИСТИМ ИМЕНА ФАЙЛОВ - ЭТО И БЫЛА ОШИБКА У ЧЕЛА =====
+// Supabase Storage не принимает кириллицу, пробелы, эмодзи, длинные имена
+// "Скриншот_10-12-2026_101926.png" -> "skrinshot_10_12_2026_101926.png"
+function cleanFileName(name){
+  const map = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'zh',з:'z',и:'i',й:'j',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya',А:'A',Б:'B',В:'V',Г:'G',Д:'D',Е:'E',Ё:'Yo',Ж:'Zh',З:'Z',И:'I',Й:'J',К:'K',Л:'L',М:'M',Н:'N',О:'O',П:'P',Р:'R',С:'S',Т:'T',У:'U',Ф:'F',Х:'H',Ц:'C',Ч:'Ch',Ш:'Sh',Щ:'Sch',Ъ:'',Ы:'Y',Ь:'',Э:'E',Ю:'Yu',Я:'Ya'};
+  let base = name.split('.').slice(0,-1).join('.') || 'file';
+  let ext = name.includes('.') ? name.split('.').pop().toLowerCase() : '';
+  // транслит
+  base = base.split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
+  // только латиница, цифры, _ и -
+  base = base.replace(/[^a-zA-Z0-9_-]/g,'_').replace(/_+/g,'_').replace(/^_+|_+$/g,'').slice(0,60) || 'file';
+  ext = ext.replace(/[^a-z0-9]/g,'').slice(0,10) || 'bin';
+  // разрешенные расширения для картинок / модов
+  return base + '.' + ext;
+}
+function makeStoragePath(prefix, file){
+  return prefix + '_' + Date.now() + '_' + Math.floor(Math.random()*1000) + '_' + cleanFileName(file.name);
+}
+
 let ours=[], pending=[], allUsers=[], curGame='all', curType='all', curSource='ours', currentList=[], picked=null, pickedIcon=null, pickedGallery=[], currentUser=null, currentProfile=null, authMode='login', currentMod=null, currentVersions=[], editIconFile=null, editGalleryFiles=[], versionFile=null, editingModId=null;
 
 function goScreen(name){
@@ -320,32 +337,30 @@ function renderList(list,msg){
   <div class="card-actions"><button class="btn-dl" onclick="event.stopPropagation();downloadMod('${m.id}')">Скачать</button><button class="btn-ghost" onclick="event.stopPropagation();openMod('${m.id}')">Описание</button></div>
   </div></article>`).join('');
 }
-// ===== СТРАНИЦА МОДА - ГЛАВНОЕ =====
 async function openMod(id){
   let m=currentList.find(x=>x.id==id)||ours.find(x=>x.id==id); if(!m) return;
   currentMod=m;
-  // Загрузить версии
   let { data: vers } = await supabaseClient.from('mod_versions').select('*').eq('mod_id', m.sbId).order('created_at',{ascending:false});
   currentVersions = vers||[];
   let canEdit = currentUser && (currentProfile?.is_admin || currentMod.author_id===currentUser.id || currentMod.author===(currentProfile?.username||''));
-  let galleryHtml = (m.gallery||[]).length ? `<h4 style="margin-top:14px">📷 Скриншоты</h4><div class="gallery">${m.gallery.map((url,i)=>`<div class="g-wrap"><img src="${url}" onclick="window.open('${url}','_blank')">${canEdit?`<button class="g-del" onclick="deleteGalleryImage(${i})">✕</button>`:''}</div>`).join('')}</div>` : '';
+  let galleryHtml = (m.gallery||[]).length ? `<h4 style="margin-top:14px">📷 СКРИНШОТЫ</h4><div class="gallery">${m.gallery.map((url,i)=>`<div class="g-wrap"><img src="${url}" onclick="window.open('${url}','_blank')">${canEdit?`<button class="g-del" onclick="deleteGalleryImage(${i})">✕</button>`:''}</div>`).join('')}</div>` : '';
   let versionsHtml = `
-  <div style="background:#121A18;border:1px solid var(--line);padding:12px;margin-top:14px">
-  <h4>📦 Версии — ${currentVersions.length+1} шт</h4>
+  <div style="background:#0F1B18;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:12px;margin-top:14px">
+  <h4>📦 ВЕРСИИ — ${currentVersions.length+1} шт</h4>
   <div class="version-item"><div><b>${m.ver} — основная</b><br><small style="color:#8AA39B">${m.file_name||'Файл'}</small></div><button class="btn-teal" style="padding:8px 12px" onclick="downloadMod('${m.id}')">Скачать</button></div>
   ${currentVersions.map(v=>`<div class="version-item"><div><b>${v.version}</b><br><small style="color:#8AA39B">${v.changelog||''} • ${v.file_name}</small></div><div style="display:flex;gap:6px"><button class="btn-ghost" onclick="window.open('${v.file_url}','_blank')">Скачать</button>${canEdit?`<button class="btn-danger" style="padding:8px 10px" onclick="deleteVersion(${v.id})">Удалить</button>`:''}</div></div>`).join('')}
   ${canEdit?`<button class="btn-teal" style="width:100%;margin-top:10px" onclick="openVersionModal()">+ Добавить новую версию</button>`:''}
   </div>`;
   let ownerHtml = canEdit ? `
-  <div style="background:#2A2A1A;border:1px solid #5A4A00;padding:12px;margin-top:14px">
-  <b>⚙️ Твой мод — ты можешь:</b>
+  <div style="background:#2A2A1A;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:12px;margin-top:14px">
+  <b>⚙️ ТВОЙ МОД:</b>
   <div class="row"><button class="btn-teal" onclick="openEdit()">✏️ Редактировать</button><button class="btn-red" onclick="deleteMyMod()">🗑 Удалить мод</button></div>
-  <div class="row"><button class="btn-dark" onclick="openVersionModal()">+ Новая версия</button><button class="btn-dark" onclick="openEdit()">🖼️ Сменить иконку / картинки</button></div>
+  <div class="row"><button class="btn-dark" onclick="openVersionModal()">+ Новая версия</button><button class="btn-dark" onclick="openEdit()">🖼️ Иконка / картинки</button></div>
   </div>` : '';
-  let adminHtml = currentProfile?.is_admin ? `<div style="background:#2A1A1A;border:1px solid #C62828;padding:10px;margin-top:10px"><b>Админ:</b><div class="row"><button class="btn-teal" onclick="toggleModVerify('${m.sbId}', ${!m.verified})">${m.verified?'Снять галочку':'Дать галочку ✓'}</button><button class="btn-red" onclick="deleteMyMod()">Удалить (админ)</button></div></div>` : '';
+  let adminHtml = currentProfile?.is_admin ? `<div style="background:#2A1A1A;border:3px solid #C62828;padding:10px;margin-top:10px"><b>Админ:</b><div class="row"><button class="btn-teal" onclick="toggleModVerify('${m.sbId}', ${!m.verified})">${m.verified?'Снять галочку':'Дать галочку ✓'}</button><button class="btn-red" onclick="deleteMyMod()">Удалить (админ)</button></div></div>` : '';
   document.getElementById('modSheet').innerHTML=`
-  ${m.icon_url?`<img src="${m.icon_url}" style="width:100%;height:200px;object-fit:cover;border:1px solid var(--line)">`:''}
-  <h3 class="pixel" style="font-size:13px;margin-top:12px">${m.name} ${m.verified?'✓':''}</h3>
+  ${m.icon_url?`<img src="${m.icon_url}" style="width:100%;height:200px;object-fit:cover;border:3px solid #000;box-shadow:4px 4px 0 #000">`:''}
+  <h3 class="pixel" style="font-size:12px;margin-top:14px;line-height:1.6">${m.name} ${m.verified?'✓':''}</h3>
   <p style="margin-top:8px;line-height:1.6">${m.full||m.desc}</p>
   <p><b>Автор:</b> ${m.author} • <b>Версия:</b> ${m.ver} • <b>Загрузчик:</b> ${m.loader} • <b>Скачиваний:</b> ${m.dl}<br>${m.file_url?`<b>Файл:</b> <a href="${m.file_url}" target="_blank" style="color:#22A08C">Скачать из Supabase</a>`:''}</p>
   ${galleryHtml}
@@ -357,7 +372,6 @@ async function openMod(id){
 }
 async function downloadMod(id){ let m=currentList.find(x=>x.id==id)||ours.find(x=>x.id==id); if(!m) return; if(m.file_url) window.open(m.file_url,'_blank'); else if(m.url) window.open(m.url,'_blank'); else toast('У мода нет файла'); if(m.sbId) await supabaseClient.from('mods').update({ downloads:(m.dl||0)+1 }).eq('id', m.sbId); }
 
-// ===== ИКОНКА И ГАЛЕРЕЯ ПРИ СОЗДАНИИ =====
 function onFile(f){if(!f)return;picked=f;document.getElementById('mname').value=document.getElementById('mname').value||f.name.replace(/\.[^.]+$/,'');document.getElementById('pickedFile').textContent='Выбран: '+f.name+' ('+(f.size/1024).toFixed(0)+' KB)';toast('Файл '+f.name+' принят');}
 function onIconFile(f){ if(!f) return; pickedIcon=f; let url=URL.createObjectURL(f); document.getElementById('iconPreviewImg').src=url; document.getElementById('iconPreviewImg').style.display='block'; document.getElementById('iconPreviewText').style.display='none'; toast('Иконка выбрана'); }
 function onGalleryFiles(files){ pickedGallery=[...pickedGallery, ...Array.from(files)].slice(0,5); renderGalleryPreview(); }
@@ -365,8 +379,9 @@ function renderGalleryPreview(){ document.getElementById('galleryPreview').inner
 function removeGalleryPreview(i){ pickedGallery.splice(i,1); renderGalleryPreview(); }
 let drop=document.getElementById('drop'); drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')}; drop.ondragleave=()=>drop.classList.remove('over'); drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');onFile(e.dataTransfer.files[0])};
 
+// ===== ФИКС ЗАГРУЗКИ: теперь только чистые имена =====
 async function uploadImageFile(file, prefix){
-  let path = prefix+'_'+Date.now()+'_'+file.name.replace(/\s/g,'_');
+  let path = makeStoragePath(prefix, file);
   let { error } = await supabaseClient.storage.from('mods').upload(path, file);
   if(error) throw error;
   let { data } = supabaseClient.storage.from('mods').getPublicUrl(path);
@@ -391,7 +406,7 @@ async function submitMod(){
     let galleryUrls = [];
     for(let f of pickedGallery){ galleryUrls.push(await uploadImageFile(f, 'gallery')); }
     document.getElementById('qbar').style.width='60%';
-    let filePath = Date.now()+'_'+picked.name;
+    let filePath = makeStoragePath('mod', picked);
     let { error: upErr } = await supabaseClient.storage.from('mods').upload(filePath, picked);
     if(upErr) throw upErr;
     let { data: pub } = supabaseClient.storage.from('mods').getPublicUrl(filePath);
@@ -406,8 +421,6 @@ async function submitMod(){
   }catch(e){ document.getElementById('qstatus').textContent='Ошибка: '+e.message; toast('Ошибка: '+e.message); }
   btn.textContent='Отправить на проверку'; btn.disabled=false;
 }
-
-// ===== УДАЛИТЬ СВОЙ МОД =====
 async function deleteMyMod(){
   if(!currentMod) return;
   let can = currentProfile?.is_admin || currentMod.author_id===currentUser?.id || currentMod.author===(currentProfile?.username||'');
@@ -418,8 +431,6 @@ async function deleteMyMod(){
   toast('Мод удалён');
   await loadFromSupabase(); goScreen('home');
 }
-
-// ===== РЕДАКТИРОВАТЬ =====
 function openEdit(){
   if(!currentMod) return;
   editingModId = currentMod.sbId;
@@ -450,7 +461,6 @@ async function saveEdit(){
     if(error) throw error;
     toast('Мод обновлён ✓');
     closeEdit(); await loadFromSupabase();
-    // открыть обновлённый мод
     let updated = ours.find(m=>m.sbId===editingModId);
     if(updated) openMod(updated.id);
   }catch(e){ toast('Ошибка: '+e.message); }
@@ -464,8 +474,6 @@ async function deleteGalleryImage(index){
   let updated = ours.find(m=>m.sbId===currentMod.sbId);
   if(updated) openMod(updated.id);
 }
-
-// ===== ВЕРСИИ =====
 function openVersionModal(){ document.getElementById('versionModal').classList.add('show'); document.getElementById('newVersionName').value=''; document.getElementById('newVersionChangelog').value=''; versionFile=null; document.getElementById('versionFileName').textContent='📦 Нажми — файл новой версии'; }
 function closeVersionModal(){ document.getElementById('versionModal').classList.remove('show'); }
 function onVersionFile(f){ if(!f) return; versionFile=f; document.getElementById('versionFileName').textContent='Выбран: '+f.name; }
@@ -474,7 +482,7 @@ async function saveVersion(){
   let changelog=document.getElementById('newVersionChangelog').value;
   if(!ver || !versionFile){ toast('Укажи версию и файл!'); return; }
   try{
-    let filePath = Date.now()+'_v_'+versionFile.name;
+    let filePath = makeStoragePath('ver', versionFile);
     let { error: upErr } = await supabaseClient.storage.from('mods').upload(filePath, versionFile);
     if(upErr) throw upErr;
     let { data: pub } = supabaseClient.storage.from('mods').getPublicUrl(filePath);
@@ -494,7 +502,6 @@ async function deleteVersion(versionId){
   let updated = ours.find(m=>m.sbId===currentMod.sbId);
   if(updated) openMod(updated.id);
 }
-
 function renderAdmin(){
   document.getElementById('adminList').innerHTML = pending.length? pending.map(p=>`<div class="admin-item"><div><b>${p.name}</b><br><small style="color:#8AA39B">${p.game} • ${p.fileName||'—'} • ${p.desc} • Автор: ${p.author}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn-teal" style="padding:8px 12px" onclick="approvePending(${p.sbId})">Принять ✓</button><button class="btn-dark" style="padding:8px 12px" onclick="rejectPending(${p.sbId})">Отклонить</button></div></div>`).join('') : '<p style="color:#8AA39B;margin-top:8px">Очередь пуста.</p>';
 }
@@ -514,4 +521,4 @@ function toast(t){let el=document.getElementById('toast');el.textContent=t;el.cl
 (async()=>{ await refreshUser(); await loadFromSupabase(); })();
 </script>
 </body>
-</html>
+  </html>
